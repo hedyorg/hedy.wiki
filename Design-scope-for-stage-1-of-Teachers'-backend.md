@@ -2,7 +2,7 @@ Here I outline the work for issues #542 through #545
 
 - DB:
    - New table Class: `{owner: TEACHER_ID, id: ID, name: STRING, link: ID, students: [ID, ...], date: DATE}`
-   - New columns for User table: `class_member: [CLASSID, ...]` (for students)
+   - New columns for User table: `classes: [CLASSID, ...]` (for students)
 
 - Backend routes:
    - POST /class
