@@ -123,7 +123,38 @@
 
  There are two important places where we store data: we store log data in s3 (when a user transpiles a program) and all other information (for example user accounts and the classes they are enrolled in) in DynamoDB. We refer to the latter here (and most often in the code) as "database".
 
- ### Feeding the local database
+DynamoDB is a so called "no-SQL" database, and is therefore a little different than the SQL databases you are probably used to.
+
+### DynamoDB
+
+The rows in a DynamoDB table are like JavaScript objects or Python dictionaries: a collection of key/value pairs. Unlike an SQL database, not all rows need to have the same keys, and not all rows need to have the same type for the same attribute. There is a lot of flexibility in a NoSQL database, but that puts more burden on the developer: the database does not support join operations, so you will have to implement those yourself; your application probably has expectations about the keys and types that make up a row, but your database is not going to help you ensure those. A bit of reasoning and diligent programming is required. This section explains the essence of DynamoDB's data model and operations to help you understand how to work with DynamoDB effectively.
+
+#### The DynamoDB data model
+
+Every table must have a **partition key** and *may* also have a **sort key**. Those fields must be present on every row that is saved, and together form the primary key of a row; all other fields may be added or left out as desired.
+
+The operations you can do to rows in a table are:
+
+* `put(object)` - add a new row to the table, or completely overwrite an existing row if one exists already with the same primary key. There is also a `batch_put` variant of this operation which saves on network roundtrips for multiple rows.
+* `get(primary_key)` - retrieve a single row from the table, by its full primary key. There is also a `batch_get` variant of this operation.
+* `delete(primary_key)` - remove a row from the table by its full primary key. There is also a `batch_delete` variant of this operation.
+* `query(partition_key, [sort_key_condition])` - search for any number of more rows in the table, by its exact partition key, and optionally a condition on its sort key. The sort key condition may be absent, in which case all rows with the same partition key are returned, or it may be a condition like `sort_key == 5` (in which case query will return at most one element) or `date >= '2023-01-10'` (assuming that `date` is a sort key in this table). Rows are always returned either in order of the sort key, or in reverse order of that.
+* `update(primary_key, updates, [conditions])` - update one or more fields in a single existing row, while leaving the other ones in place. Optionally you can add a condition, such as `userid == 'alice'` or `row_version == 5`, and the operation will fail if the condition is not met.
+
+As you can see from these operations, you can only retrieve objects by fields that have been marked as keys, and you always need at least the partition key. If you want to search for other fields, you can configure DynamoDB to create an index for another field.
+
+An **index** behaves a lot like a table. It also has a partition key, and optionally a sort key. The difference is that the rows in an index are a copy of the rows in the actual data table, just keyed differently. When you create the index, you can decide whether you want to:
+
+- Copy all data fields to the index, effectively doubling the storage requirements of your table; or
+- Just copy the original table's primary key fields. After searching the index you will now need to follow up with a `get` on the original table to retrieve the full row, so this saves disk space but costs you an additional database query.
+
+The only operation you can perform on an index is `query`.  
+
+#### Keys and querying
+
+Every database operation has a cost: it both costs money and also costs time for the network request to be sent, serviced, and response received. TODO
+
+### Feeding the local database
 
 If you are developing locally, you do not need to connect to the actual database. We use a local database in developing environments. This database is a text file (convenient, so you can inspect it easily!) called `dev_database.py` and it's not tracked by Git. To feed this local database you can use the one that's been filled with data already, `data-for-testing.json`, it contains:
 
@@ -141,13 +172,15 @@ To feed the dev database with the data in this one, you can run:
 bash feed_dev_database.sh
 ```
 
- ### Adding new tables
+### Adding new tables
 
- ### Querying
+### Querying
 
- ## Tailwind
+### Making a schema change
 
- ## How to reduce Flask duplication
+## Tailwind
+
+## How to reduce Flask duplication
 
  - `g`
  - Scope of variables
