@@ -121,6 +121,26 @@
 
  ## The database
 
+ There are two important places where we store data: we store log data in s3 (when a user transpiles a program) and all other information (for example user accounts and the classes they are enrolled in) in DynamoDB. We refer to the latter here (and most often in the code) as "database".
+
+ ### Feeding the local database
+
+If you are developing locally, you do not need to connect to the actual database. We use a local database in developing environments. This database is a text file (convenient, so you can inspect it easily!) called `dev_database.py` and it's not tracked by Git. To feed this local database you can use the one that's been filled with data already, `data-for-testing.json`, it contains:
+
+1. Five users, from user1 to user5.
+2. One teacher called teacher1 <-- with this account, you can test teacher facing features locally!
+3. Five students, from student1 to student5.
+4. A class called CLASS1.
+5. Several saved programs, quiz attempt and some users have achievements.
+
+The password to all of the accounts is 123456
+
+To feed the dev database with the data in this one, you can run:
+
+```bash
+bash feed_dev_database.sh
+```
+
  ### Adding new tables
 
  ### Querying
