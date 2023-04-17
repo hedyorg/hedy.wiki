@@ -140,6 +140,7 @@ The operations you can do to rows in a table are:
 * `delete(primary_key)` - remove a row from the table by its full primary key. There is also a `batch_delete` variant of this operation.
 * `query(partition_key, [sort_key_condition])` - search for any number of more rows in the table, by its exact partition key, and optionally a condition on its sort key. The sort key condition may be absent, in which case all rows with the same partition key are returned, or it may be a condition like `sort_key == 5` (in which case query will return at most one element) or `date >= '2023-01-10'` (assuming that `date` is a sort key in this table). Rows are always returned either in order of the sort key, or in reverse order of that.
 * `update(primary_key, updates, [conditions])` - update one or more fields in a single existing row, while leaving the other ones in place. Optionally you can add a condition, such as `userid == 'alice'` or `row_version == 5`, and the operation will fail if the condition is not met.
+* `scan()` - do not be smart, just return all rows of the table one by one.
 
 As you can see from these operations, you can only retrieve objects by fields that have been marked as keys, and you always need at least the partition key. If you want to search for other fields, you can configure DynamoDB to create an index for another field.
 
@@ -152,7 +153,11 @@ The only operation you can perform on an index is `query`.
 
 #### Keys and querying
 
-Every database operation has a cost: it both costs money and also costs time for the network request to be sent, serviced, and response received. TODO
+Every database operation has a cost: it both costs money and also costs time for the network request to be sent, serviced, and response received. You can expect every database operation you perform to add about ~5ms to the load time of a page for a simple query, and for `query` operations it depends on how many rows are returned (actual numbers indicate that selecting 10000 items from a `query` takes around 3 seconds). Those numbers are pretty good, but our web application needs to service thousands of users constantly, and while the web server is waiting for DynamoDB to respond to one request, other requests can't be handled. Never mind that waiting three seconds for a web page isn't a great experience. 
+
+The only way to control how much data is returned by a query is by judicious choice of the keys the data is stored under. In a NoSQL database, it is important to know how you're going to query the data before coming up with the key schema, so that you can optimize the schema for the query. A little preparation can turn a `query` that returns 10s of thousands of items and needs additional client side filtering or computation into a `query` that returns 1-5 items, or maybe even a single `get`. If you cannot make the table key schema itself into what you need to serve a page quickly, then try additional indexes with the key schema you need and query for those. You could even think of having a synthetic field that combines the values of two other fields, so that we can do a single query to search for multiple fields at the same time (as a practical example, our programs table has the field `username_level: 'alice-7'`, so that we can quickly pinpoint all programs for a given user at a given level).
+
+Try to expend as few queries as possible during every page load, and if you need information about multiple rows, try to find some way to store it precalculated in the database.
 
 ### Feeding the local database
 
