@@ -1,0 +1,1 @@
+[Developer Guide](https://github.com/hedyorg/hedy/wiki/Hedy-Developer-Guide)
