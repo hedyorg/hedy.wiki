@@ -6,45 +6,38 @@ The basic idea of Hedy is that we allow learners to write code using the Hedy sy
 
 When running Hedy code from the webpage, the Hedy code is converted (transpiled) into Python on the server side, using the Lark parser framework. The transpiled Python code is send to the front-end and ran in the front-end using Skulpt a Python interpreter written in JavaScript. 
 
-[TODO: add image here]
+![architecture1](https://user-images.githubusercontent.com/1003685/232801866-6ced0434-b23f-4fc8-858c-ac16ea2ee608.jpeg)
 
- ## Technologies
+## Technologies
 
- The technologies used in building Hedy are the following:
+The technologies used in building Hedy are the following:
 
- ### Backend: Python, Lark, Flask, Jinja2, DynamoDB
+### Backend: Python, Lark, Flask, Jinja2, DynamoDB
 
- The backend is a web server, implemented in Python using the Flask framework. The core part of the back-end is our transpolar created with the Lark parser framework. The backend accesses the database and renders HTML pages in response to HTTP requests. HTML pages are rendered using the templating framework Jinja2. Data is stored in AWS DynamoDB.
+The backend is a web server, implemented in Python using the Flask framework. Flask is used to render all pages on the website, such as the code page where programming happens, or the login page. To render pages, the templating framework Jinja2 is used. Templating engines use HTML pages that are partly filled, filling in parts of the with data HTML at runtime.
 
- Resources:
+For some things, like storing user data or programs, the backend accesses the database to load and store data. Online in the live web application, data is stored in AWS DynamoDB. Locally we use a json text file. The most central part of the back-end is our transpiler created with the Lark parser framework, which transforms Hedy into Python code that can be executed on the front-end.
 
- * [Flask tutorial](https://flask.palletsprojects.com/en/2.2.x/tutorial/)
- * [Jinja2 Template Designer Documentation](https://jinja.palletsprojects.com/en/3.1.x/templates/)
+All these technologies are explain in more depth below, please read on for a deeper dive!
 
+Resources:
 
- ### Front-end: HTML, Tailwind, HTMX, HyperScript, TypeScript, Skulpt
+* [Flask tutorial](https://flask.palletsprojects.com/en/2.2.x/tutorial/)
+* [Jinja2 Template Designer Documentation](https://jinja.palletsprojects.com/en/3.1.x/templates/)
 
- The front-end is preferably plain HTML and CSS, with a minimal amount of
- client-side code (written in TypeScript).
+### Front-end: HTML, Tailwind, HTMX, HyperScript, TypeScript, Skulpt
 
- In-page interactivity is added by using either HTMX or HyperScript: HTMX does a
- server request and an inline page update, and should be used if the server needs
- to be involved in the interaction. HyperScript is like JavaScript but more
- expressive, and can be used to add light interactivity to the page. For example:
+Most common contributors are most comfortable with Python, so when given the choice between implementing something on the front-end and implementing something on the back-end, we tend to choose the back-end. Thus, the front-end is preferably plain HTML and CSS, with a minimal amount of client-side code (written in TypeScript).
 
- - If clicking a button needs to read or write something to the database, use
-   HTMX.
- - If clicking a button needs to show or hide some page element, or change the
-   style of some other element, use Hyperscript.
+In-page interactivity is added by using either HTMX or HyperScript: HTMX does a server request and an inline page update, and should be used if the server needs to be involved in the interaction. HyperScript is like JavaScript but more expressive, and can be used to add light interactivity to the page. For example:
 
- For more advanced use cases that cannot be solved using any of these existing
- mechanism, new TypeScript can be added instead. However, this should rarely be
- necessary.
+- If sorting or filtering data, use Python and render a template with Flask/Jinja2.
+- If clicking a button needs to read or write something to the database, use HTMX.
+- If clicking a button needs to show or hide some page element, or change the style of some other element, use Hyperscript.
 
- For CSS, we use Tailwind. Tailwind is a utility-based class framework, which
- means there are a lot of classes to set individual CSS properties. Usually, you
- put those classes directly into the HTML. In case it's desirable or necessary,
- a combination of styles can be made into a new class using a build step.
+For more advanced use cases that cannot be solved using any of these existing mechanism, new TypeScript can be added instead. However, this should rarely be necessary. There is quite a lot of TypeScript present in the code, which will ideally be less over time.
+
+For CSS, we use Tailwind. Tailwind is a utility-based class framework, which means there are a lot of classes to set individual CSS properties. Usually, you put those classes directly into the HTML. In case it's desirable or necessary, a combination of styles can be made into a new class using a build step.
 
  * [Tailwind class reference](https://tailwindcss.com/docs/border-radius)
  * [HTMX Website](https://htmx.org), pay special attention to the [examples](https://htmx.org/examples/)
@@ -110,8 +103,6 @@ When running Hedy code from the webpage, the Hedy code is converted (transpiled)
 
  ## Where to put code
 
- ### Deciding between server and client
-
  ### How to organize code
 
  ## How to make common changes
@@ -127,16 +118,13 @@ When running Hedy code from the webpage, the Hedy code is converted (transpiled)
 
  ## The database
 
- There are two important places where we store data: we store log data in s3 (when a user transpiles a program) and all other information (for example user accounts and the classes they are enrolled in) in DynamoDB. We refer to the latter here (and most often in the code) as "database".
-
-DynamoDB is a so called "no-SQL" database, and is therefore a little different than the SQL databases you are probably used to.
+There are two important places where we store data: we store log data in s3 (when a user transpiles a program) and all other information (for example user accounts and the classes they are enrolled in) in DynamoDB. We refer to the latter here (and most often in the code) as "database". DynamoDB is a so called "no-SQL" database, and is therefore a little different than the SQL databases you are probably used to.
 
 ### DynamoDB
 
 The rows in a DynamoDB table are like JavaScript objects or Python dictionaries: a collection of key/value pairs. Unlike an SQL database, not all rows need to have the same keys, and not all rows need to have the same type for the same attribute. There is a lot of flexibility in a NoSQL database, but that puts more burden on the developer: the database does not support join operations, so you will have to implement those yourself; your application probably has expectations about the keys and types that make up a row, but your database is not going to help you ensure those. A bit of reasoning and diligent programming is required. This section explains the essence of DynamoDB's data model and operations to help you understand how to work with DynamoDB effectively.
 
 #### The DynamoDB data model
-
 Every table must have a **partition key** and *may* also have a **sort key**. Those fields must be present on every row that is saved, and together form the primary key of a row; all other fields may be added or left out as desired.
 
 The operations you can do to rows in a table are:
@@ -165,6 +153,18 @@ The only way to control how much data is returned by a query is by judicious cho
 
 Try to expend as few queries as possible during every page load, and if you need information about multiple rows, try to find some way to store it precalculated in the database.
 
+### Tables in the database
+
+We store the following tables, with columns printed below. This is not an ideal way to show all columns but it was what I could easily extract from DynamoDB.
+
+* Users 
+
+* Programs
+<img width="400" alt="image" src="https://user-images.githubusercontent.com/1003685/232809156-a79d353a-5d3f-4693-aa58-3dd6f09f9939.png">
+
+* Classes
+ 
+
 ### Feeding the local database
 
 If you are developing locally, you do not need to connect to the actual database. We use a local database in developing environments. This database is a text file (convenient, so you can inspect it easily!) called `dev_database.py` and it's not tracked by Git. To feed this local database you can use the one that's been filled with data already, `data-for-testing.json`, it contains:
@@ -188,8 +188,6 @@ bash feed_dev_database.sh
 ### Querying
 
 ### Making a schema change
-
-## Tailwind
 
 ## How to reduce Flask duplication
 
