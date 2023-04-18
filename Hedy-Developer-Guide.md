@@ -153,16 +153,15 @@ The only way to control how much data is returned by a query is by judicious cho
 
 Try to expend as few queries as possible during every page load, and if you need information about multiple rows, try to find some way to store it precalculated in the database.
 
-### Tables in the database
+### Tables in the database (more to come, but these are the main ones!)
 
-We store the following tables, with columns printed below. This is not an ideal way to show all columns but it was what I could easily extract from DynamoDB.
+We store the following tables (: fields/columns). 
 
-* Users 
+* users: epoch, password, teacher, classes, created, keyword_language, username, last_login, program_count, language, birth_year, email, prog_experience, country, gender, experience_languages, verification_pending, teacher_request, third_party, is_teacher, heard_about
+* classes: date, teacher, link, id, name, students
+* programs:  version, date, code, adventure_name, session, level, username, id, name, lang, public, error, username_level, submitted, server_error
+* public_programs: image, personal_text, last_achievement, username, country, tags, achievements, favourite_program
 
-* Programs
-<img width="400" alt="image" src="https://user-images.githubusercontent.com/1003685/232809156-a79d353a-5d3f-4693-aa58-3dd6f09f9939.png">
-
-* Classes
  
 
 ### Feeding the local database
