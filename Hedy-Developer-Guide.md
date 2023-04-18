@@ -1,14 +1,20 @@
+Welcome to the Hedy Developer Guide! This wiki will help you to contribute to Hedy. There is a lot to learn, so please at least skim this document before you get going, it is very likely that a lot of your questions will be answered somewhere here.
+
+## High-level overview
+
+The basic idea of Hedy is that we allow learners to write code using the Hedy syntax, in the browser. The webpages are rendered by Flask (a Python web framework), using templates in Jinja. 
+
+When running Hedy code from the webpage, the Hedy code is converted (transpiled) into Python on the server side, using the Lark parser framework. The transpiled Python code is send to the front-end and ran in the front-end using Skulpt a Python interpreter written in JavaScript. 
+
+[TODO: add image here]
+
  ## Technologies
 
  The technologies used in building Hedy are the following:
 
- ### Backend: Python, Flask, Jinja2, DynamoDB
+ ### Backend: Python, Lark, Flask, Jinja2, DynamoDB
 
- The backend is a web server, implemented in Python using the Flask framework.
- Data is stored in AWS DynamoDB.
-
- The backend accesses the database and renders HTML pages in response to HTTP
- requests. HTML pages are rendered using the templating framework Jinja2.
+ The backend is a web server, implemented in Python using the Flask framework. The core part of the back-end is our transpolar created with the Lark parser framework. The backend accesses the database and renders HTML pages in response to HTTP requests. HTML pages are rendered using the templating framework Jinja2. Data is stored in AWS DynamoDB.
 
  Resources:
 
@@ -16,7 +22,7 @@
  * [Jinja2 Template Designer Documentation](https://jinja.palletsprojects.com/en/3.1.x/templates/)
 
 
- ### Front-end: HTML, Tailwind, HTMX, HyperScript, TypeScript
+ ### Front-end: HTML, Tailwind, HTMX, HyperScript, TypeScript, Skulpt
 
  The front-end is preferably plain HTML and CSS, with a minimal amount of
  client-side code (written in TypeScript).
