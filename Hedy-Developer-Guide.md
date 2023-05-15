@@ -24,6 +24,7 @@ Resources:
 
 * [Flask tutorial](https://flask.palletsprojects.com/en/2.2.x/tutorial/)
 * [Jinja2 Template Designer Documentation](https://jinja.palletsprojects.com/en/3.1.x/templates/)
+* [A quick tutorial about Lark](https://lark-parser.readthedocs.io/en/latest/json_tutorial.html)
 
 ### Front-end: HTML, Tailwind, HTMX, HyperScript, TypeScript, Skulpt
 
