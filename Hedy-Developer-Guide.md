@@ -28,9 +28,14 @@ Resources:
 
 ### Front-end: HTML, Tailwind, HTMX, HyperScript, TypeScript, Skulpt
 
-Most common contributors are most comfortable with Python, so when given the choice between implementing something on the front-end and implementing something on the back-end, we tend to choose the back-end. Thus, the front-end is preferably plain HTML and CSS, with a minimal amount of client-side code (written in TypeScript).
+Most commonly, contributors are most comfortable with Python, so when given the choice between implementing something on the front-end and implementing something on the back-end, we tend to choose the back-end. Thus, the front-end is preferably plain HTML and CSS, with a minimal amount of client-side code (written in TypeScript).
 
-In-page interactivity is added by using either HTMX or HyperScript: HTMX does a server request and an inline page update, and should be used if the server needs to be involved in the interaction. HyperScript is like JavaScript but more expressive, and can be used to add light interactivity to the page. For example:
+In-page interactivity is added by using either HTMX or HyperScript: 
+
+* HTMX adds the ability to make calls to the back-end using any HTML element, and when doing so it is also capable of doing an inline page update, this allows to add interactivity by writing Python code, and prevents us from using Typescript.
+* HyperScript is like JavaScript but more expressive, and can be used to add light interactivity to the page. 
+
+Here's some tips on when to use which technology:
 
 - If sorting or filtering data, use Python and render a template with Flask/Jinja2.
 - If clicking a button needs to read or write something to the database, use HTMX.
@@ -41,10 +46,9 @@ For more advanced use cases that cannot be solved using any of these existing me
 For CSS, we use Tailwind. Tailwind is a utility-based class framework, which means there are a lot of classes to set individual CSS properties. Usually, you put those classes directly into the HTML. In case it's desirable or necessary, a combination of styles can be made into a new class using a build step.
 
  * [Tailwind class reference](https://tailwindcss.com/docs/border-radius)
- * [HTMX Website](https://htmx.org), pay special attention to the [examples](https://htmx.org/examples/)
+ * [HTMX Website](https://htmx.org/), pay special attention to the [examples](https://htmx.org/examples/)
  * [Hyperscript introduction](https://hyperscript.org/docs/)
- * [TypeScript Documentation](https://www.typescriptlang.org/docs/), check the
-   **Get Started** column.
+ * [TypeScript Documentation](https://www.typescriptlang.org/docs/), check the **Get Started** column.
 
  ## Jinja2 Templates
 
@@ -54,19 +58,57 @@ For CSS, we use Tailwind. Tailwind is a utility-based class framework, which mea
  `templates/example.html`, substitute any variables in it (for example, using the
  value `{{ my_variable }}`, and send it to the user's browser.
 
- ### Reducing code duplication in templates
+### Control flow in Jinja2
 
- Jinja2 has the following capabilities to reduce on the amount of copy/pasted
+Jinja2 offers us 2 ways of control flow in our templates: the `{% for %}` loop and the `{% if %}` conditional. These can be used to control the HTML that gets rendered in the HTML page:
  code:
+#### For loops
 
- - `{% for %}` loops. Use this if you need to display the same (or similar) HTML
-   elements a number of times, for each element in a collection. Even if the
-   collection is a fixed size, or the elements are slightly different each time
-   (for example, each has a different color), you can still use for loops. Have
-   the Python code that provides the variables for the template precalculate the
-   attributes that are different, or use the `cycle` function. For example, the
-   quiz and the front page both use loops, even though the elements are different
-   every time.
+The `{% for %}` loops allow us to iterate over collections of data inside our templates, much like the `for` loop in Python. This loop is used when you need to display the same (or similar) HTML elements a number of times, for each element in a collection. Even if the collection is a fixed size, or the elements are slightly different each time (for example, each has a different color), you can still use for loops. Have the Python code that provides the variables for the template precalculate the attributes that are different, or use the `cycle` function. For example, the quiz and the front page both use loops, even though the elements are different every time, as shown in the following snippet:
+```html
+{% for section in content %}
+    <div class="{{loop.cycle('stripe-white', 'stripe-colored')}} py-16">
+{% endfor %}
+```
+Notice how in the last snippet, the loop was closed with the `{% endfor %}. It's mandatory to use this, otherwise Jinja won't know where the loop end and will complain.
+
+This is another example of how you can use a for loop, this time iterating over a list that comes from the Python code
+```html
+{% for student in class_info.students %}
+  <tr>
+    <td>{{student.username}}</td>
+    <td>{{student.last_login}}</td>
+    <td>{{student.highest_level}}</td>
+    <td>{{student.programs}}</td>
+    <td><a href="/programs?user={{student.username}}">{{student.username}}'s Page</a></td>
+</tr>
+{% endfor %}
+```
+#### Conditionals
+
+`{% if %}` sentences are another way in which we can control what data is displayed in our pages. A very common use is to check whether a variable is set, and therefore use its contents:
+
+```html
+{% if invites %}  
+  {% for invite in invites %}
+        <tr>
+            <td>{{invite.username}}</td>
+            <td>{{invite.timestamp}}</td>
+            <td>{{invite.expire_timestamp}}</td>
+        </tr>
+    {% endfor %}
+{% endif %}
+```
+
+It's important to note, that both of these sentences can be placed anywhere in the HTML code, so for example, if we want to display a red background if the button is disabled, and blue otherwise, we can make something like this:
+
+```html
+<button class="{%if disabled %}bg-red{% else %}bg-blue{% endif %}">Submit</button>
+```
+
+
+
+ ### Reducing code duplication in templates
  - `{% extends %}` and `{% block %}`s. Use this if multiple pages have the same
    basic page structure, but have placeholders where different types of content
    are injected. For example, all pages ultimately extend `layout.html`, which
