@@ -70,7 +70,7 @@ The `{% for %}` loops allow us to iterate over collections of data inside our te
     <div class="{{loop.cycle('stripe-white', 'stripe-colored')}} py-16">
 {% endfor %}
 ```
-Notice how in the last snippet, the loop was closed with the `{% endfor %}. It's mandatory to use this, otherwise Jinja won't know where the loop end and will complain.
+Notice how in the last snippet, the loop was closed with the `{% endfor %}`. It's mandatory to use this, otherwise Jinja won't know where the loop ends and will complain.
 
 This is another example of how you can use a for loop, this time iterating over a list that comes from the Python code
 ```html
@@ -86,7 +86,7 @@ This is another example of how you can use a for loop, this time iterating over 
 ```
 #### Conditionals
 
-`{% if %}` sentences are another way in which we can control what data is displayed in our pages. A very common use is to check whether a variable is set, and therefore use its contents:
+`{% if %}` sentences are another way in which we can control what data is displayed in our pages. A very common use case is to check whether a variable is set, and therefore use its contents:
 
 ```html
 {% if invites %}  
@@ -100,7 +100,7 @@ This is another example of how you can use a for loop, this time iterating over 
 {% endif %}
 ```
 
-It's important to note, that both of these sentences can be placed anywhere in the HTML code, so for example, if we want to display a red background if the button is disabled, and blue otherwise, we can make something like this:
+It's important to note that both of these sentences can be placed anywhere in the HTML code, so for example, if we want to display a red background if the button is disabled, and blue otherwise, we can make something like this:
 
 ```html
 <button class="{%if disabled %}bg-red{% else %}bg-blue{% endif %}">Submit</button>
@@ -109,6 +109,9 @@ It's important to note, that both of these sentences can be placed anywhere in t
 
 
  ### Reducing code duplication in templates
+
+Jinja 2 provides a few ways to help us reduce code duplication in our templates, making them more organized:
+
  - `{% extends %}` and `{% block %}`s. Use this if multiple pages have the same
    basic page structure, but have placeholders where different types of content
    are injected. For example, all pages ultimately extend `layout.html`, which
