@@ -84,7 +84,7 @@ If you have any questions or run into any problems, let us know, you can reach u
 
 # How to help translate Hedy - with programming experience
 
-The easiest way to translate Hedy is by using the translation website of Weblate. You can find it [here.] (https://weblate.org/en/) 
+The easiest way to translate Hedy is by using the translation website of Weblate. You can find it [here](https://weblate.org/en/) 
 The first time you'll are on the Weblate page you will see something like this: 
 <img width="1416" alt="firstimag" src="https://github.com/hedyorg/hedy/assets/127490004/f6ee110d-9b80-4552-9023-8ef9ac72ccfb">
 
