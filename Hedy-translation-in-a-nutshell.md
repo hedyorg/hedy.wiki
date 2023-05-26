@@ -141,7 +141,7 @@ If your PR is merged, you can immediately see it on the test environment: hedy-a
 
 ![Slide1](https://github.com/hedyorg/hedy/assets/127490004/ece2dc85-74a9-4761-ab58-97882fa4c0c9)
 
-1. Fixing Weblate Merge conflicts 
+#1. Fixing Weblate Merge conflicts 
 
 If there are too many changes, Weblate might not be able to resolve them automatically. You will then have to fix stuff locally, to do so, follow these steps:
 
@@ -167,7 +167,7 @@ Now push newbranchname and Weblate is happy again, because it will see that all 
 - Accept but do not click merge!
 If all is in order (all tests pass), you can accept the PR. But! Do not merge it with the button since Weblate PRs require a merge commit instead of a squash merge. Mergify will do this automatically.
 
-2. Fixing Weblate Merge snippet errors
+#2. Fixing Weblate Merge snippet errors
 
 Sometimes, translators make mistakes in the code snippets, often small syntax issues such as a missing quote or a misspelled variable name. Sadly at this point, Weblate does not run our tests so the translators do not get feedback. There are two options to fix this:
 
@@ -178,7 +178,7 @@ Sometimes, translators make mistakes in the code snippets, often small syntax is
 <img width="1176" alt="filechanges" src="https://github.com/hedyorg/hedy/assets/127490004/dcbf6371-2b1f-4911-8f11-691ca799c946">
 <img width="1157" alt="fix" src="https://github.com/hedyorg/hedy/assets/127490004/ab5e5c7f-64fa-4b35-8a38-624941baf9f2">
 
-3. Investigating double keys
+#3. Investigating double keys
 
 Sometimes Weblate gets angry because we accidentally repeat a certain key. Since Babel does not care about that, we only see this when we have merged into main and Weblate is updated. Maybe there is a setting that can fix that but for now, this little bash magic will also tell you where the problem lies:
 
@@ -187,11 +187,11 @@ Sometimes Weblate gets angry because we accidentally repeat a certain key. Since
 - For `messages.pot`:
 `sort messages.pot | uniq -c | grep "2 msgid"`
 
-4. New strings versus fuzzy strings
+#4. New strings versus fuzzy strings
 
 There are a few Weblate peculiarities that are handy to know in working with the strings. If you add a new string in the code base in English, it will be automatically copied to all languages in English, and then shown in English in the UI. However if you $update$ a string, the original (even if it is still the original, untranslated English one) will remain as is in Weblate, and will just be shown as # fuzzy (which is not visible to users of the Hedy site)
 
-5. Working with Weblate locally
+#5. Working with Weblate locally
 
 Installing wlc `pip install wlc` gives you some control over the Weblate environment. To use this, create a .weblate file in the root and put the following content in there:
 
