@@ -1,14 +1,15 @@
 Hedy is now (partly) available in different languages but we'd love to support more languages and complete the ones we have! Translating is easy, no programming needed but a some precaution and code care should be taking into account.
 
-sabina@sabina!! check your latex to markdown conversions! 
-
-
 ## Translating Hedy
 
-One important thing to notice is the grayed pieces of text. {\bf This is computer code and should not be translated!} There are two versions: keywords between $\{ \}$, this is in real code that we need to be able to run. Translating these will make our software fail. The other version is also between $\{\}$, but with extra $``$ around them. This is to highlight this code within text. It will not make our software fail, but will make the program harder to use. So, both of these should be handled with care, see example below.
+One important thing to notice is the grayed pieces of text. **This is computer code and should not be translated!** 
+There are two versions: keywords between { }, this is in real code that we need to be able to run. Translating these will make our software fail. The other version is also between { }, but with extra `` around them. 
+This is to highlight this code within text. It will not make our software fail, but will make the program harder to use. taking care that quotation marks are properly closed; So, both of these should be handled with care, see example below.
 <img width="311" alt="codecare" src="https://github.com/hedyorg/hedy/assets/127490004/3bdb9047-6b3e-48d6-9c55-4d754aac0416">
 
-. edit here!!Maybe we want to talk a bit about how to not mess programs when translating them, because that's a bit of a challenge, so for example some tips about taking care when translating variable names, which is one of our main issues, since a variable name needs to be the same across the program; taking care that quotation marks are properly closed; and not put spaces in variable names
+You should also try to be careful when translating (what we call) variable names, since a variable name needs to be the same across the program. 
+Also please do not put spaces in variable names. 
+In the examples below you see example of a code with lots of variables, for example: **choice**, **open_spot** and **spot_1** and their translation from English to another language. Notice the **_** and that the translated name is keept overall the same. 
 
 ![variables1](https://github.com/hedyorg/hedy/assets/127490004/68bf799c-6553-4056-9b1c-878df116af50)
 ![variables2](https://github.com/hedyorg/hedy/assets/127490004/a308f9e0-e3e9-4586-9cb7-27fdbbb0b776)
@@ -24,9 +25,9 @@ The easiest way to translate Hedy is by using the translation website of Weblate
 You will have to login first, you can choose which way you can login into Weblate. 
 <img width="1413" alt="gotohedy3a" src="https://github.com/hedyorg/hedy/assets/127490004/77d3ff24-fe1f-429e-b004-f98cc20bf596">
 
-After sign in if you look up right you see your profile. Now is time to make some changes in your profile so that you can translate using Zen mode. 
+After sign in if you look up right you see your profile. Now is time to make some changes in your profile so that you can translate using **Zen mode**. 
 When you begin translating you might want to sit back and relax while working on your translations. 
-This can be achieved with Zen mode. 
+This can be achieved with **Zen mode**. 
 This possibility simplifies the layout and removes additional user interface (UI) elements. 
 Open your profile like so and choose **Settings**:
 <img width="1425" alt="7" src="https://github.com/hedyorg/hedy/assets/127490004/14e86a84-b35b-4e0e-9b76-9e9bf7e9e43f">
@@ -55,7 +56,7 @@ For the new changes and updates to really take place you will have to **Sign out
 When you are logged in again you can choose for example from your profile **Hedy**:
 <img width="1420" alt="12" src="https://github.com/hedyorg/hedy/assets/127490004/fa1c3fef-541b-4800-bd51-1ab2f5ece865">
 
-Here you land on a page that shows you different **Components** (you have seen this before you changed your translator profile into **Zen~mode**). You can choose for example **Adventures**:
+Here you land on a page that shows you different **Components** (you have seen this before you changed your translator profile into **Zen mode**). You can choose for example **Adventures**:
 <img width="1422" alt="13" src="https://github.com/hedyorg/hedy/assets/127490004/27e3d12c-0d4f-41c1-9d6b-7b18e7372387">
 
 After you have chosen **Adventures** you can see for this specific component the translation progress of different languages. The language you set up by default in your profile will show up at the top. 
