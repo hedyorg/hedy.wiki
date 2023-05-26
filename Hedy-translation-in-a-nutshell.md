@@ -154,14 +154,14 @@ Sometimes, translators make mistakes in the code snippets, often small syntax is
 
 Sometimes Weblate gets angry because we accidentally repeat a certain key. Since Babel does not care about that, we only see this when we have merged into main and Weblate is updated. Maybe there is a setting that can fix that but for now, this little bash magic will also tell you where the problem lies:
 
-- For the `po` files: `for x in */LC\_MESSAGES$/messages.po; do echo $x ; sort \$x | uniq -c | grep "2 msgid"; done`
+- For the `po` files: `for x in */LC\_MESSAGES$/messages.po; do echo $x ; sort $x | uniq -c | grep "2 msgid"; done`
 
 - For `messages.pot`:
-sort messages.pot | uniq -c | grep "2 msgid"}
+sort messages.pot | uniq -c | grep "2 msgid"
 
 ### New strings versus fuzzy strings
 
-There are a few Weblate peculiarities that are handy to know in working with the strings. If you add a new string in the code base in English, it will be automatically copied to ll languages in English, and then shown in English in the UI. However if you {\it update} a string, the original (even if it is still the original, untranslated English one) will remain as is in Weblate, and will just be shown as # fuzzy (which is not visible to users of the Hedy site)
+There are a few Weblate peculiarities that are handy to know in working with the strings. If you add a new string in the code base in English, it will be automatically copied to ll languages in English, and then shown in English in the UI. However if you $update$ a string, the original (even if it is still the original, untranslated English one) will remain as is in Weblate, and will just be shown as # fuzzy (which is not visible to users of the Hedy site)
 
 ### Working with Weblate locally
 
