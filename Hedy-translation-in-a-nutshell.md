@@ -84,7 +84,7 @@ If you have any questions or run into any problems, let us know, you can reach u
 
 # How to help translate Hedy - with programming experience
 
-The easiest way to translate Hedy is by using the translation website of Weblate. You can find it [here](https://weblate.org/en/) 
+The easiest way to translate Hedy is by using the translation website of Weblate. You can find it [here.](https://weblate.org/en/) 
 The first time you'll are on the Weblate page you will see something like this: 
 <img width="1416" alt="firstimag" src="https://github.com/hedyorg/hedy/assets/127490004/f6ee110d-9b80-4552-9023-8ef9ac72ccfb">
 
@@ -97,7 +97,7 @@ For example you can choose **Adventures**:
 <img width="1422" alt="posibilities" src="https://github.com/hedyorg/hedy/assets/127490004/7e5854eb-f868-4bc9-872c-cb284aefa247">
 
 On this page you see the progress of every component calculated over all languages. 
-At the time this screenshot was made for example $Tutorials$ were translated for 76 %.
+At the time this screenshot was made for example **Tutorials** were translated for 76 %.
 Click on **Languages** top left to get to this:
 <img width="1424" alt="languageslist" src="https://github.com/hedyorg/hedy/assets/127490004/b03077f8-2822-47b9-8ec1-268f77e21dc0">
 
@@ -110,7 +110,7 @@ You might want to try some specific checks failing or choose the string you want
 
 # How to help translate Hedy - troubleshooting 
 
-This is how your Hedy translation is processed. If you are ready with your work, just save it and Weblate will generate a **pull request (PR)** for you, and we will accept that when we can. If your PR is merged, you can immediately see it on the test environment: (hedy-alpha.herokuapp.com.)
+This is how your Hedy translation is processed. If you are ready with your work, just save it and Weblate will generate a **pull request (PR)** for you, and we will accept that when we can. If your PR is merged, you can immediately see it on the test environment: hedy-alpha.herokuapp.com/hedy.
 ![Slide1](https://github.com/hedyorg/hedy/assets/127490004/ece2dc85-74a9-4761-ab58-97882fa4c0c9)
 
 ### Fixing Weblate Merge conflicts 
@@ -118,7 +118,7 @@ This is how your Hedy translation is processed. If you are ready with your work,
 If there are too many changes, Weblate might not be able to resolve them automatically. You will then have to fix stuff locally, to do so, follow these steps:
 
 - Gather the commits from weblate by adding an extra remote to your local repo
-> git remote add weblate https://hosted.weblate.org/git/hedy/adventures/
+> `git remote add weblate https://hosted.weblate.org/git/hedy/adventures/`
 This enables us to contact the weblate repo.
 
 - Now grab the Weblate commits
