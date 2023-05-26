@@ -14,8 +14,8 @@ In the examples below you see pieces of code with lots of variables, for example
 Notice the **_** and that the translated name is keept overall the same. 
 
 ![variables1](https://github.com/hedyorg/hedy/assets/127490004/68bf799c-6553-4056-9b1c-878df116af50)
-![variables2](https://github.com/hedyorg/hedy/assets/127490004/a308f9e0-e3e9-4586-9cb7-27fdbbb0b776)
-![variables3](https://github.com/hedyorg/hedy/assets/127490004/370f49c7-625e-4f0d-94eb-7820f3475b11)
+![variables2](https://github.com/hedyorg/hedy/assets/127490004/d0611de3-7cfb-4107-9364-ed0db18d08f7)
+![variables3](https://github.com/hedyorg/hedy/assets/127490004/5134eaae-ce9f-44bf-a364-8a7dab12166d)
 ![variables4](https://github.com/hedyorg/hedy/assets/127490004/ce7d17af-098b-4d1a-8f04-dc96073cbf79)
 
 # How to help translate Hedy - no programming experience
