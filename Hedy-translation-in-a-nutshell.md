@@ -20,3 +20,29 @@ One important thing to notice is the grayed pieces of text. {\bf This is compute
 
 The easiest way to translate Hedy is by using the translation website of Weblate. You can find it here (https://hosted.weblate.org/projects/hedy/)
 
+<img width="1415" alt="gotohedy1" src="https://github.com/hedyorg/hedy/assets/127490004/775edd46-9448-4d0a-b085-035a7f673b7d">
+<img width="1426" alt="gotohedy2" src="https://github.com/hedyorg/hedy/assets/127490004/bd36e965-5ae2-4fcb-b135-f34ba35a001a">
+
+You will have to login first, you can choose which way you can login into Weblate. 
+
+<img width="1413" alt="gotohedy3a" src="https://github.com/hedyorg/hedy/assets/127490004/77d3ff24-fe1f-429e-b004-f98cc20bf596">
+
+After sign in if you look up right you see your profile. Now is time to make some changes in your profile so that you can translate using Zen mode. 
+When you begin translating you might want to sit back and relax while working on your translations. 
+This can be achieved with Zen mode. 
+This possibility simplifies the layout and removes additional user interface (UI) elements. 
+Open your profile like so and choose $Settings$:
+
+<img width="1425" alt="7" src="https://github.com/hedyorg/hedy/assets/127490004/14e86a84-b35b-4e0e-9b76-9e9bf7e9e43f">
+
+When you choose $Settings$ you land on this page. Here you have different options, you can focus now on $Languages$: 
+
+<img width="1420" alt="8a" src="https://github.com/hedyorg/hedy/assets/127490004/62e1e27b-494d-4693-953a-4ccc1db44c04">
+
+You can set a default language:
+
+<img width="1408" alt="8b" src="https://github.com/hedyorg/hedy/assets/127490004/92c72e90-a0da-47cf-9a36-4b9e781716ad">
+
+
+
+
