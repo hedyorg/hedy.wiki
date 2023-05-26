@@ -4,12 +4,12 @@ Hedy is now (partly) available in different languages but we'd love to support m
 
 One important thing to notice is the grayed pieces of text. **This is computer code and should not be translated!** 
 There are two versions: keywords between { }, this is in real code that we need to be able to run. Translating these will make our software fail. The other version is also between { }, but with extra `` around them. 
-This is to highlight this code within text. It will not make our software fail, but will make the program harder to use. taking care that quotation marks are properly closed; So, both of these should be handled with care, see example below.
+This is to highlight this code within text. It will not make our software fail, but will make the program harder to use. So, both of these should be handled with care, see example below. Last but not least, take care that quotation marks are properly closed.
 <img width="311" alt="codecare" src="https://github.com/hedyorg/hedy/assets/127490004/3bdb9047-6b3e-48d6-9c55-4d754aac0416">
 
 You should also try to be careful when translating (what we call) variable names, since a variable name needs to be the same across the program. 
 Also please do not put spaces in variable names. 
-In the examples below you see example of a code with lots of variables, for example: **choice**, **open_spot** and **spot_1** and their translation from English to another language. Notice the **_** and that the translated name is keept overall the same. 
+In the examples below you see example of a code with lots of variables, for example: **choice**, **open_spot** and **spot_1** and their translation from English to another language. Notice the **_** and that the translated name is keept overall the same. If you want you can think of **_** as an invisible space tab the same one yourself use when writing a small piece of text like this except that is meant for the software.      
 
 ![variables1](https://github.com/hedyorg/hedy/assets/127490004/68bf799c-6553-4056-9b1c-878df116af50)
 ![variables2](https://github.com/hedyorg/hedy/assets/127490004/a308f9e0-e3e9-4586-9cb7-27fdbbb0b776)
