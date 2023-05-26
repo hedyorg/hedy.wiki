@@ -119,6 +119,7 @@ If there are too many changes, Weblate might not be able to resolve them automat
 
 - Gather the commits from weblate by adding an extra remote to your local repo
 > `git remote add weblate https://hosted.weblate.org/git/hedy/adventures/`
+
 This enables us to contact the weblate repo.
 
 - Now grab the Weblate commits
