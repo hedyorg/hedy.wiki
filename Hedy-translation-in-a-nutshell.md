@@ -6,7 +6,6 @@ sabina@sabina!! check your latex to markdown conversions!
 ## Translating Hedy
 
 One important thing to notice is the grayed pieces of text. {\bf This is computer code and should not be translated!} There are two versions: keywords between $\{ \}$, this is in real code that we need to be able to run. Translating these will make our software fail. The other version is also between $\{\}$, but with extra $``$ around them. This is to highlight this code within text. It will not make our software fail, but will make the program harder to use. So, both of these should be handled with care, see example below.
-
 <img width="311" alt="codecare" src="https://github.com/hedyorg/hedy/assets/127490004/3bdb9047-6b3e-48d6-9c55-4d754aac0416">
 
 . edit here!!Maybe we want to talk a bit about how to not mess programs when translating them, because that's a bit of a challenge, so for example some tips about taking care when translating variable names, which is one of our main issues, since a variable name needs to be the same across the program; taking care that quotation marks are properly closed; and not put spaces in variable names
@@ -19,12 +18,10 @@ One important thing to notice is the grayed pieces of text. {\bf This is compute
 ## How to help translate Hedy - no programming experience
 
 The easiest way to translate Hedy is by using the translation website of Weblate. You can find it here (https://hosted.weblate.org/projects/hedy/)
-
 <img width="1415" alt="gotohedy1" src="https://github.com/hedyorg/hedy/assets/127490004/775edd46-9448-4d0a-b085-035a7f673b7d">
 <img width="1426" alt="gotohedy2" src="https://github.com/hedyorg/hedy/assets/127490004/bd36e965-5ae2-4fcb-b135-f34ba35a001a">
 
 You will have to login first, you can choose which way you can login into Weblate. 
-
 <img width="1413" alt="gotohedy3a" src="https://github.com/hedyorg/hedy/assets/127490004/77d3ff24-fe1f-429e-b004-f98cc20bf596">
 
 After sign in if you look up right you see your profile. Now is time to make some changes in your profile so that you can translate using Zen mode. 
@@ -32,41 +29,56 @@ When you begin translating you might want to sit back and relax while working on
 This can be achieved with Zen mode. 
 This possibility simplifies the layout and removes additional user interface (UI) elements. 
 Open your profile like so and choose **Settings**:
-
 <img width="1425" alt="7" src="https://github.com/hedyorg/hedy/assets/127490004/14e86a84-b35b-4e0e-9b76-9e9bf7e9e43f">
 
-When you choose $Settings$ you land on this page. Here you have different options, you can focus now on **Languages**: 
-
+When you choose **Settings** you land on this page. Here you have different options, you can focus now on **Languages**: 
 <img width="1420" alt="8a" src="https://github.com/hedyorg/hedy/assets/127490004/62e1e27b-494d-4693-953a-4ccc1db44c04">
 
 You can set a default language:
-
 <img width="1408" alt="8b" src="https://github.com/hedyorg/hedy/assets/127490004/92c72e90-a0da-47cf-9a36-4b9e781716ad">
 
 You can click now on **Preferences**:
-
 <img width="1423" alt="10" src="https://github.com/hedyorg/hedy/assets/127490004/1be2713a-1051-4a7c-b2c4-1ca119751704">
 
 Here you have options between **Full editor** and **Zen mode**. Choose **Zen mode**. You can also choose between having your translations listed **Top to bottom** or **Side by side**: 
-
 <img width="1422" alt="11" src="https://github.com/hedyorg/hedy/assets/127490004/0a2ec523-dfbc-41c5-a52c-1a81827caf03">
 
 Scroll bellow and click **Save**:
-
 <img width="1414" alt="11a" src="https://github.com/hedyorg/hedy/assets/127490004/abdfb119-4d2a-4c37-9c57-a9b83efb3b22">
 
 You should now see this:
-
 <img width="1412" alt="11b" src="https://github.com/hedyorg/hedy/assets/127490004/979374da-25aa-4442-a103-2d28e015a1f0">
 
 For the new changes and updates to really take place you will have to **Sign out** and **Sign in** again.
-
 <img width="1440" alt="11c" src="https://github.com/hedyorg/hedy/assets/127490004/23ced4c8-cc8c-4f1c-8ad6-a546e46a9e6b">
 
 When you are logged in again you can choose for example from your profile **Hedy**:
-
 <img width="1420" alt="12" src="https://github.com/hedyorg/hedy/assets/127490004/fa1c3fef-541b-4800-bd51-1ab2f5ece865">
 
+Here you land on a page that shows you different **Components** (you have seen this before you changed your translator profile into **Zen~mode**). You can choose for example **Adventures**:
+<img width="1422" alt="13" src="https://github.com/hedyorg/hedy/assets/127490004/27e3d12c-0d4f-41c1-9d6b-7b18e7372387">
 
+After you have chosen **Adventures** you can see for this specific component the translation progress of different languages. The language you set up by default in your profile will show up at the top. 
+<img width="1416" alt="14" src="https://github.com/hedyorg/hedy/assets/127490004/8f50df4e-c6bb-411d-b29a-7f6e533275fa">
+
+You can click on your language and see the progress **Overview** for component "Adventures". You can now click on **Browse**.  
+<img width="1424" alt="15" src="https://github.com/hedyorg/hedy/assets/127490004/0e4dd616-3217-4b4f-acce-a6968cf3ec8d">
+
+You can now click on **Browse**. This will land you on this page. The marked in red strings are not yet translated or need editing:
+<img width="1414" alt="16" src="https://github.com/hedyorg/hedy/assets/127490004/48cb5a13-625a-4fb7-9fea-a3ae779d3fd0">
+
+Click on a red string and it will land you on this page. You can now start translating.
+<img width="1431" alt="17" src="https://github.com/hedyorg/hedy/assets/127490004/36e0e774-5356-4c63-a3c7-5ef71923ae1f">
+
+Depending on the choices you made on your preferences **Side by side** or **Top to bottom**, you might see this:
+<img width="1425" alt="17a" src="https://github.com/hedyorg/hedy/assets/127490004/96b86604-8900-435a-b014-8c9b0a0879ee">
+
+While translating you might notice at the top right of your screen you see a smal text: **Exit Zen**. You can click on this if you want, this will change your UI, showing more information about **Glossary** and **Nearby strings**.
+<img width="1420" alt="18a" src="https://github.com/hedyorg/hedy/assets/127490004/8ea4d7a1-8671-47c6-8300-50151b57961e">
+
+You can always come back to the **Zen mode** by clicking on **Zen** button at the top right of your screen (lightning symbol). 
+<img width="1424" alt="18b" src="https://github.com/hedyorg/hedy/assets/127490004/c31e84a9-fc12-47af-af75-21fdf8ee47a2">
+
+If you have any questions or run into any problems, let us know, you can reach us at <hello@hedy.org>, or you can join our **Discord** translators channel (https://discord.com/channels/978580085491785769/978653370288050236)
 
 
