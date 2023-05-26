@@ -31,11 +31,11 @@ After sign in if you look up right you see your profile. Now is time to make som
 When you begin translating you might want to sit back and relax while working on your translations. 
 This can be achieved with Zen mode. 
 This possibility simplifies the layout and removes additional user interface (UI) elements. 
-Open your profile like so and choose $Settings$:
+Open your profile like so and choose **Settings**:
 
 <img width="1425" alt="7" src="https://github.com/hedyorg/hedy/assets/127490004/14e86a84-b35b-4e0e-9b76-9e9bf7e9e43f">
 
-When you choose $Settings$ you land on this page. Here you have different options, you can focus now on $Languages$: 
+When you choose $Settings$ you land on this page. Here you have different options, you can focus now on **Languages**: 
 
 <img width="1420" alt="8a" src="https://github.com/hedyorg/hedy/assets/127490004/62e1e27b-494d-4693-953a-4ccc1db44c04">
 
@@ -43,15 +43,15 @@ You can set a default language:
 
 <img width="1408" alt="8b" src="https://github.com/hedyorg/hedy/assets/127490004/92c72e90-a0da-47cf-9a36-4b9e781716ad">
 
-You can click now on $Preferences$:
+You can click now on **Preferences**:
 
 <img width="1423" alt="10" src="https://github.com/hedyorg/hedy/assets/127490004/1be2713a-1051-4a7c-b2c4-1ca119751704">
 
-Here you have options between $Full~editor$ and $Zen~mode$. Choose $Zen~mode$. You can also choose between having your translations listed $Top to bottom$ or $Side by side$: 
+Here you have options between **Full editor** and **Zen mode**. Choose **Zen mode**. You can also choose between having your translations listed **Top to bottom** or **Side by side**: 
 
 <img width="1422" alt="11" src="https://github.com/hedyorg/hedy/assets/127490004/0a2ec523-dfbc-41c5-a52c-1a81827caf03">
 
-Scroll bellow and click $Save$:
+Scroll bellow and click **Save**:
 
 <img width="1414" alt="11a" src="https://github.com/hedyorg/hedy/assets/127490004/abdfb119-4d2a-4c37-9c57-a9b83efb3b22">
 
@@ -59,11 +59,11 @@ You should now see this:
 
 <img width="1412" alt="11b" src="https://github.com/hedyorg/hedy/assets/127490004/979374da-25aa-4442-a103-2d28e015a1f0">
 
-For the new changes and updates to really take place you will have to $Sign~out$ and $Sign~in$ again.
+For the new changes and updates to really take place you will have to **Sign out** and **Sign in** again.
 
 <img width="1440" alt="11c" src="https://github.com/hedyorg/hedy/assets/127490004/23ced4c8-cc8c-4f1c-8ad6-a546e46a9e6b">
 
-When you are logged in again you can choose for example from your profile $Hedy$:
+When you are logged in again you can choose for example from your profile **Hedy**:
 
 <img width="1420" alt="12" src="https://github.com/hedyorg/hedy/assets/127490004/fa1c3fef-541b-4800-bd51-1ab2f5ece865">
 
