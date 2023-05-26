@@ -59,11 +59,11 @@ You should now see this:
 
 <img width="1412" alt="11b" src="https://github.com/hedyorg/hedy/assets/127490004/979374da-25aa-4442-a103-2d28e015a1f0">
 
-For the new changes and updates to really take place you will have to $Sign out$ and $Sign in$ again.
+For the new changes and updates to really take place you will have to #Sign# #out# and #Sign# #in# again.
 
 <img width="1440" alt="11c" src="https://github.com/hedyorg/hedy/assets/127490004/23ced4c8-cc8c-4f1c-8ad6-a546e46a9e6b">
 
-When you are logged in again you can choose for example from your profile $Hedy$:
+When you are logged in again you can choose for example from your profile #Hedy#:
 
 <img width="1420" alt="12" src="https://github.com/hedyorg/hedy/assets/127490004/fa1c3fef-541b-4800-bd51-1ab2f5ece865">
 
