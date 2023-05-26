@@ -1,6 +1,6 @@
 Hedy is now (partly) available in different languages but we'd love to support more languages and complete the ones we have! Translating is easy, no programming needed but a some precaution and code care should be taking into account.
 
-## Translating Hedy
+# Translating Hedy - first aid kit
 
 One important thing to notice is the grayed pieces of text. **This is computer code and should not be translated!** 
 There are two versions: keywords between { }, this is in real code that we need to be able to run. Translating these will make our software fail. The other version is also between { }, but with extra `` around them. 
@@ -113,5 +113,28 @@ This is how your Hedy translation is processed. If you are ready with your work,
 ![Slide1](https://github.com/hedyorg/hedy/assets/127490004/ece2dc85-74a9-4761-ab58-97882fa4c0c9)
 
 ### Fixing Weblate Merge conflicts 
+
+If there are too many changes, Weblate might not be able to resolve them automatically. You will then have to fix stuff locally, to do so, follow these steps:
+
+- Gather the commits from weblate by adding an extra remote to your local repo
+> git remote add weblate https://hosted.weblate.org/git/hedy/adventures/}
+This enables us to contact the weblate repo.
+
+- Now grab the Weblate commits
+With > git fetch weblate you get all commits that exist in weblate.
+
+- Make a new branch
+Switch to a fresh branch with >git checkout -b newbranchname
+
+- Merge Weblate commits in
+Now with  >git merge weblate/main you can merge the Weblate commits into the current branch. 
+This can lead to merge conflicts (in fact, it will, cause why otherwise would you be going through all this trouble?) that you will have to manually fix.
+
+- Push the fixed branch
+Now push newbranchname and Weblate is happy again, because it will see that all its commits are in the repo.
+
+
+- Accept but do not click merge!
+If all is in order (all tests pass), you can accept the PR. But! Do not merge it with the button since Weblate PRs require a merge commit instead of a squash merge. Mergify will do this automatically.
 
 
