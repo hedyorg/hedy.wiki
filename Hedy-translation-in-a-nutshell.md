@@ -109,7 +109,7 @@ You might want to try some specific checks failing or choose the string you want
 
 # How to help translate Hedy - troubleshooting 
 
-This is how your Hedy translation is processed. If you are ready with your work, just save it and Weblate will generate a **pull request (PR)** for you, and we will accept that when we can. If your PR is merged, you can immediately see it on the test environment: <hedy-alpha.herokuapp.com.>
+This is how your Hedy translation is processed. If you are ready with your work, just save it and Weblate will generate a **pull request (PR)** for you, and we will accept that when we can. If your PR is merged, you can immediately see it on the test environment: (hedy-alpha.herokuapp.com.)
 ![Slide1](https://github.com/hedyorg/hedy/assets/127490004/ece2dc85-74a9-4761-ab58-97882fa4c0c9)
 
 ### Fixing Weblate Merge conflicts 
@@ -117,7 +117,7 @@ This is how your Hedy translation is processed. If you are ready with your work,
 If there are too many changes, Weblate might not be able to resolve them automatically. You will then have to fix stuff locally, to do so, follow these steps:
 
 - Gather the commits from weblate by adding an extra remote to your local repo
-> git remote add weblate https://hosted.weblate.org/git/hedy/adventures/}
+> git remote add weblate https://hosted.weblate.org/git/hedy/adventures/
 This enables us to contact the weblate repo.
 
 - Now grab the Weblate commits
@@ -136,5 +136,45 @@ Now push newbranchname and Weblate is happy again, because it will see that all 
 
 - Accept but do not click merge!
 If all is in order (all tests pass), you can accept the PR. But! Do not merge it with the button since Weblate PRs require a merge commit instead of a squash merge. Mergify will do this automatically.
+
+### Fixing Weblate Merge snippet errors
+
+Sometimes, translators make mistakes in the code snippets, often small syntax issues such as a missing quote or a misspelled variable name. Sadly at this point, Weblate does not run our tests so the translators do not get feedback. There are two options to fix this:
+
+- With code: You can pull the branch locally and fix the issues or even use the GitHub website. However, there are a few things to be aware of. If new changes occur in Weblate, it will force push and your commits will be gone! This is not really a problem, because you will have the commits locally and you can repush them. But if you are making complex changes, you can also consider pausing Weblate, but of course that can be annoying to translators.
+
+- Within Weblate: Search the snippet and fix it there. A bit more hassle but there will not be conflicts and also no force push issues.
+
+<img width="1176" alt="filechanges" src="https://github.com/hedyorg/hedy/assets/127490004/dcbf6371-2b1f-4911-8f11-691ca799c946">
+<img width="1157" alt="fix" src="https://github.com/hedyorg/hedy/assets/127490004/ab5e5c7f-64fa-4b35-8a38-624941baf9f2">
+
+### Investigating double keys
+
+Sometimes Weblate gets angry because we accidentally repeat a certain key. Since Babel does not care about that, we only see this when we have merged into main and Weblate is updated. Maybe there is a setting that can fix that but for now, this little bash magic will also tell you where the problem lies:
+
+For the po files: {\fontfamily{qcr}\selectfont for x in $*/LC\_MESSAGES$/messages.po; do echo \$x ; sort \$x | uniq -c | grep "2 msgid"; done}
+
+For {\fontfamily{qcr}\selectfont messages.pot:}
+
+{\fontfamily{qcr}\selectfont sort messages.pot | uniq -c | grep "2 msgid"}
+
+### New strings versus fuzzy strings
+
+There are a few Weblate peculiarities that are handy to know in working with the strings. If you add a new string in the code base in English, it will be automatically copied to ll languages in English, and then shown in English in the UI. However if you {\it update} a string, the original (even if it is still the original, untranslated English one) will remain as is in Weblate, and will just be shown as \# fuzzy (which is not visible to users of the Hedy site)
+
+### Working with Weblate locally
+
+Installing wlc ({\fontfamily{qcr}\selectfont pip install wlc}) gives you some control over the Weblate environment. To use this, create a .weblate file in the root and put the following content in there:
+
+
+{\fontfamily{qcr}\selectfont [weblate]}
+
+{\fontfamily{qcr}\selectfont url = https://hosted.weblate.org/api/}
+
+{\fontfamily{qcr}\selectfont translation = hedy/adventures}
+
+{\fontfamily{qcr}\selectfont key = <personal key>}
+
+The personal key can be found in your profile on Weblate.
 
 
