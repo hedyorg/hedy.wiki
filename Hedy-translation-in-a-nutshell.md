@@ -18,4 +18,5 @@ One important thing to notice is the grayed pieces of text. {\bf This is compute
 
 ## How to help translate Hedy - no programming experience
 
-The easiest way to translate Hedy is by using the translation website of Weblate. You can find it here (\url {https://hosted.weblate.org/projects/hedy/}
+The easiest way to translate Hedy is by using the translation website of Weblate. You can find it here (https://hosted.weblate.org/projects/hedy/)
+
