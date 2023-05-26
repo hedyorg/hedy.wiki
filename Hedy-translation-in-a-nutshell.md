@@ -8,9 +8,9 @@ This is to highlight this code within text. It will not make our software fail, 
 <img width="311" alt="codecare" src="https://github.com/hedyorg/hedy/assets/127490004/3bdb9047-6b3e-48d6-9c55-4d754aac0416">
 
 You should also try to be careful when translating (what we call) variable names, since a variable name needs to be the same across the program. 
-Also please do not put spaces in variable names. 
-In the examples below you see example of a code with lots of variables, for example: **choice**, **open_spot** and **spot_1** and their translation from English to another language. Notice the **_** and that the translated name is keept overall the same. If you want you can think of **_** as an invisible space tab the same one yourself use when writing a small piece of text like this except that is meant for the software.      
-
+If you want to have two words by a variable name **please do not put spaces in variable names** but use the **_** symbol between your two words. 
+In the examples below you see pieces of code with lots of variables, for example: **choice**, **open_spot** and **spot_1** and their translation from English to another language. 
+Notice the **_** and that the translated name is keept overall the same. 
 ![variables1](https://github.com/hedyorg/hedy/assets/127490004/68bf799c-6553-4056-9b1c-878df116af50)
 ![variables2](https://github.com/hedyorg/hedy/assets/127490004/a308f9e0-e3e9-4586-9cb7-27fdbbb0b776)
 ![variables3](https://github.com/hedyorg/hedy/assets/127490004/370f49c7-625e-4f0d-94eb-7820f3475b11)
