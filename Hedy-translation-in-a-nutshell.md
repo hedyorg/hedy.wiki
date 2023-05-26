@@ -18,7 +18,7 @@ Notice the **_** and that the translated name is keept overall the same.
 
 # How to help translate Hedy - no programming experience
 
-The easiest way to translate Hedy is by using the translation website of Weblate. You can find it here (https://hosted.weblate.org/projects/hedy/)
+The easiest way to translate Hedy is by using the translation website of Weblate. You can find it [here.](https://hosted.weblate.org/projects/hedy/)
 <img width="1415" alt="gotohedy1" src="https://github.com/hedyorg/hedy/assets/127490004/775edd46-9448-4d0a-b085-035a7f673b7d">
 <img width="1426" alt="gotohedy2" src="https://github.com/hedyorg/hedy/assets/127490004/bd36e965-5ae2-4fcb-b135-f34ba35a001a">
 
@@ -80,11 +80,12 @@ While translating you might notice at the top right of your screen you see a sma
 You can always come back to the **Zen mode** by clicking on **Zen** button at the top right of your screen (lightning symbol). 
 <img width="1424" alt="18b" src="https://github.com/hedyorg/hedy/assets/127490004/c31e84a9-fc12-47af-af75-21fdf8ee47a2">
 
-If you have any questions or run into any problems, let us know, you can reach us at <hello@hedy.org>, or you can join our **Discord** translators channel (https://discord.com/channels/978580085491785769/978653370288050236)
+If you have any questions or run into any problems, let us know, you can reach us at <hello@hedy.org>, or you can join our [Discord translators channel](https://discord.com/channels/978580085491785769/978653370288050236)
 
 # How to help translate Hedy - with programming experience
 
-The easiest way to translate Hedy is by using the translation website of Weblate. You can find it here (https://weblate.org/en/). The first time you'll are on the Weblate page you will see something like this: 
+The easiest way to translate Hedy is by using the translation website of Weblate. You can find it [here.] (https://weblate.org/en/) 
+The first time you'll are on the Weblate page you will see something like this: 
 <img width="1416" alt="firstimag" src="https://github.com/hedyorg/hedy/assets/127490004/f6ee110d-9b80-4552-9023-8ef9ac72ccfb">
 
 You see many projects you can support by translating, one of them is Hedy. 
