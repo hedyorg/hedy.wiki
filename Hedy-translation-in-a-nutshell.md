@@ -1,1 +1,8 @@
+Hedy is now (partly) available in different languages but we'd love to support more languages and complete the ones we have! Translating is easy, no programming needed but a some precaution and code care should be taking into account.\\
+
+One important thing to notice is the grayed pieces of text. {\bf This is computer code and should not be translated!} There are two versions: keywords between $\{ \}$, this is in real code that we need to be able to run. Translating these will make our software fail. The other version is also between $\{\}$, but with extra $``$ around them. This is to highlight this code within text. It will not make our software fail, but will make the program harder to use. So, both of these should be handled with care, see example below.
+
+
+
+
 <img width="311" alt="codecare" src="https://github.com/hedyorg/hedy/assets/127490004/3bdb9047-6b3e-48d6-9c55-4d754aac0416">
