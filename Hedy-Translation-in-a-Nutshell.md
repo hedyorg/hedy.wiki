@@ -3,7 +3,7 @@ Hedy is now (partly) available in different languages but we'd love to support m
 # Translating Hedy - first aid kit
 
 One important thing to notice is the grayed pieces of text. **This is computer code and should not be translated!** 
-There are two versions: keywords between { }, this is in real code that we need to be able to run. Translating these will make our software fail. The other version is also between { }, but with extra `` around them. 
+There are two versions: keywords between { }, this is in real code that we need to be able to run. Translating these will make our software fail. The other version is also between { }, but with extra ``` around them. 
 This is to highlight this code within text. It will not make our software fail, but will make the program harder to use. So, both of these should be handled with care, see example below. Last but not least, take care that quotation marks are properly closed.
 
 <img width="311" alt="codecare" src="https://github.com/hedyorg/hedy/assets/127490004/3bdb9047-6b3e-48d6-9c55-4d754aac0416">
