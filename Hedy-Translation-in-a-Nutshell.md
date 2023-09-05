@@ -1,4 +1,32 @@
-Hedy is now (partly) available in different languages but we'd love to support more languages and complete the ones we have! Translating is easy, no programming needed but a some precaution and code care should be taking into account.
+# Translation basic (read this first!)
+
+Hedy is now (partly) available in different languages but we'd love to support more languages and complete the ones we have! Translating is hard work, but not hard. No programming experience is needed, but it takes a bit of effort to know how to translate. We use an external tool called Weblate (explain in depth below) for translation.
+
+## What does translation mean?
+
+There are different parts of Hedy that have been translated. Most notable, the website and UI elements (shown in Dutch)
+
+<img width="500" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/2f7f98a8-ddac-4cd7-8fa8-53c764034c44">
+
+Explanation for kids to read try in the different tabs (we call these: Adventures) (shown in Turkish):
+<img width="1255" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/29012f13-da00-4dda-ab7b-38d0a607b7bc">
+
+Finally, code snippets are translated, and can use tranlated keyword, here shown in Chinese:
+<img width="1230" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/75f2f3d1-f3c3-4e17-ba1f-e84767d2dcb5">
+
+These different parts of Hedy are stored in different Weblate components. The Weblate documentation explains these components in detail.
+
+## Audience, tone and style
+
+The audience of Hedy are kids aged 10 and up, so where possible use language that fits our audience. Some parts are for teachers, like the teachers guide, there a more adult tone can be fitting. English lacks a lot of nuance that is present in other language, so you will sometimes have to make decisions on style that are not present in the original texts. For example:
+
+**Gender.** Some languages use gender in addressing readers, try to be inclusive of different genders when possible. Portuguese for example uses "Bem-vindo(a) a Hedy!" in the text.
+
+**Formal form.** Some languages have a formal form of addressing people, like Dutch or German. These languages tend to use the informal form in Hedy (jij, Du).
+
+If you run into concepts that do not exist raising questions, you can firstly try to look at a similar language what they choose (explained below how that works) or alternatively, you can ask us in the [Discord translators channel](https://discord.com/channels/978580085491785769/978653370288050236).
+
+
 
 # How to help translate Hedy - no GitHub experience needed
 
