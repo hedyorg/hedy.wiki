@@ -26,6 +26,35 @@ The audience of Hedy are kids aged 10 and up, so where possible use language tha
 
 If you run into concepts that do not exist raising questions, you can firstly try to look at a similar language what they choose (explained below how that works) or alternatively, you can ask us in the [Discord translators channel](https://discord.com/channels/978580085491785769/978653370288050236).
 
+## Code snippets
+
+One element of Hedy that can be translated are keywords, for example like this in Portuguese:
+
+<img width="603" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/0ce99d97-9cad-45af-95ee-383b03b492ca">
+
+The keywords here are translated, but as translator you do not have to translate them, which can be confusing! 
+
+This is what that looks like in Portuguese:
+
+<img width="375" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/e8e908e1-3b3a-4b9c-bb50-efc509dd5ae6">
+
+And this is what you would translate from, in English:
+
+<img width="283" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/e339d208-1f98-4e5d-ab66-43e98558e98b">
+
+Aa you can see, the keywords are not translated, but always shown in English between curly brackets, these ones -> {}.
+When translating, it is important to leave the curlies in and leave the keywords in English. The curlies help our engine translate the keywords automatically, so you only have to changes them in one place, and that place is not in the snippets. Please do not translate them or the code will break. This is not a real problem (it will not break on the website, because we test all code you translate) but we will have to fix the snippets which takes time.
+
+## General workflow
+
+This is the general workflow:
+
+![Slide1](https://github.com/hedyorg/hedy/assets/127490004/ece2dc85-74a9-4761-ab58-97882fa4c0c9)
+
+If none of this means anything to you, don't worry and continue reading below. Just know that everything you translate will magically be send to us and will show up on the website after a while!
+
+If you understand the above graph, you know that a pull request will be created automatically by Weblate, without effort. If you want your contributions to show up on your GitHub timeline (for example for #hacktoberfest) be sure to log into Weblate with your Github account and it will be connected and show on your profile.
+
 
 
 # How to help translate Hedy - no GitHub experience needed
