@@ -51,12 +51,26 @@ When translating, it is important to leave the curlies in and leave the keywords
 
 This is the general workflow:
 
-![Slide1](https://github.com/hedyorg/hedy/assets/127490004/ece2dc85-74a9-4761-ab58-97882fa4c0c9)
+![image](https://github.com/hedyorg/hedy/assets/1003685/170aa213-c940-45f5-b628-f4bc5dec298f)
+
 
 If none of this means anything to you, don't worry and continue reading below. Just know that everything you translate will magically be send to us and will show up on the website after a while!
 
 If you understand the above graph, you know that a pull request will be created automatically by Weblate, without effort. If you want your contributions to show up on your GitHub timeline (for example for #hacktoberfest) be sure to log into Weblate with your Github account and it will be connected and show on your profile.
 
+## Errors in snippets
+
+Sometimes, translators make errors in code snippets, this happens and it is not a serious problem. As you can see in the workflow above, we test all snippets automatically. If you make a mistake, the snippet will not be shown on the website. However, it is annoying because the Hedy team will have to fix your mistakes, so if you can avoid them, we would like that. A few reasons that errors occur:
+
+**You have translated keywords in between curlies (as explaine above)**
+
+** You have inconstantly translated variables**
+
+Let's look at the example above in English again:
+
+<img width="295" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/e20c5bb7-dda6-433a-9f75-9d0b48f000d6">
+
+What we often see is that a translator translates the first variable into their language (let's say: Animaur
 
 
 # How to help translate Hedy - no GitHub experience needed
