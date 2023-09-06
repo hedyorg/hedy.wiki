@@ -160,27 +160,7 @@ If you have any questions or run into any problems, let us know, you can reach u
 
 # Important: Code snippets
 
-One important thing to know is that the translation contains code snippets. They show up on the websites as examples for kids to try, like this snippet form level 3 in adventure Story:
 
-<img width="717" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/1535f8e1-f128-4a20-9da7-2ecf67bf7b60">
-
-Hedy users can always choose to present the keywords in English, or in their own language. We therefore decoratie the keywords with curly brackets, so that the interpreter that processes code knows where to switch. The snippet above looks like this in WebLate:
-
-<img width="284" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/83c2625b-6c0f-4c45-a870-37f3c795050f">
-
-To help you remember to not translate the keywords, they appear grey in Weblate. Leave the keywords in English and leave the curlies around them. For example, this is what the snippet looks like in German:
-
-<img width="265" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/a47e60d0-dec7-4ead-b2d1-2851b9514acf">
-
-In the website, when a users sets their keyword language to German, it will show up correctly!
-
-<img width="595" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/d424f935-68c2-44a7-a7af-79a91039c9a3">
-
-There are two versions: keywords between { }, this is in real code that we need to be able to run. Translating these will make our software fail. The other version is also between { }, but with extra ` around them. 
-
-This is to highlight this code within text. It will not make our software fail, but will make the program harder to use. So, both of these should be handled with care, see example below. Last but not least, take care that quotation marks are properly closed.
-
-<img width="311" alt="codecare" src="https://github.com/hedyorg/hedy/assets/127490004/3bdb9047-6b3e-48d6-9c55-4d754aac0416">
 
 You should also try to be careful when translating (what we call) variable names, since a variable name needs to be the same across the program. 
 If you want to have two words by a variable name **please do not put spaces in variable names** but use the **_** symbol between your two words. 
