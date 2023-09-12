@@ -42,10 +42,11 @@ And this is what you would translate from, in English:
 
 <img width="283" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/e339d208-1f98-4e5d-ab66-43e98558e98b">
 
-Aa you can see, the keywords are not translated, but always shown in English between curly brackets, these ones -> {}.
+As you can see, the keywords are not translated, but always shown in English between curly brackets, these ones -> {}.
 To help you remember to not translate the keywords, they appear grey in Weblate. 
 
 When translating, it is important to leave the curlies in and leave the keywords in English. The curlies help our engine translate the keywords automatically, so you only have to changes them in one place, and that place is not in the snippets. Please do not translate them or the code will break. This is not a real problem (it will not break on the website, because we test all code you translate) but we will have to fix the snippets which takes time.
+
 
 ## General workflow
 
@@ -53,24 +54,29 @@ This is the general workflow:
 
 ![image](https://github.com/hedyorg/hedy/assets/1003685/170aa213-c940-45f5-b628-f4bc5dec298f)
 
-
 If none of this means anything to you, don't worry and continue reading below. Just know that everything you translate will magically be send to us and will show up on the website after a while!
 
 If you understand the above graph, you know that a pull request will be created automatically by Weblate, without effort. If you want your contributions to show up on your GitHub timeline (for example for #hacktoberfest) be sure to log into Weblate with your Github account and it will be connected and show on your profile.
 
 ## Errors in snippets
 
-Sometimes, translators make errors in code snippets, this happens and it is not a serious problem. As you can see in the workflow above, we test all snippets automatically. If you make a mistake, the snippet will not be shown on the website. However, it is annoying because the Hedy team will have to fix your mistakes, so if you can avoid them, we would like that. A few reasons that errors occur:
+Sometimes, translators make errors in code snippets, this happens and it is not a serious problem. As you can see in the workflow above, we test all snippets automatically. If you make a mistake, the snippet will not be shown on the website. However, it is annoying because the Hedy team will have to fix your mistakes, so if you can avoid them, we would like that. 
 
-**You have translated keywords in between curlies (as explaine above)**
+A few common reasons that errors occur:
 
-** You have inconstantly translated variables**
+**You have translated keywords in between curlies (as explained above)**
+
+**You have inconstantly translated variables**
 
 Let's look at the example above in English again:
 
 <img width="295" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/e20c5bb7-dda6-433a-9f75-9d0b48f000d6">
 
-What we often see is that a translator translates the first variable into their language (let's say: Animaur
+What we often see is that a translator translates the first variable into their language (animaux in the example below in pink) but they forget another occurrence of the variable (animals below in dark blue), like this:
+
+<img width="282" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/af7f1f58-6eb6-474a-8f44-0d5d2206e64e">
+
+This too will break, since the variable animals can't be found. Again, don't worry, a test will pick this up, bit it will take us effort to fix it, so it would be nicer if you try to avoid this.
 
 
 # How to help translate Hedy - no GitHub experience needed
