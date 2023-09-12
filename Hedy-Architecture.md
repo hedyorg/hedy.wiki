@@ -1,4 +1,4 @@
-Welcome to the Hedy Developer Guide! This wiki will help you to contribute to Hedy. There is a lot to learn, so please at least skim this document before you get going, it is very likely that a lot of your questions will be answered somewhere here.
+Welcome to the Hedy Architecture document. Here we try to describe (in a lot of detail) how Hedy works internally and how parts fit together. It is not meant as a document to read at once in one sitting, it is more a place to look for information in case it is needed. 
 
 ## High-level overview
 
