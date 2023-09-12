@@ -164,55 +164,22 @@ You can always come back to the **Zen mode** by clicking on **Zen** button at th
 
 If you have any questions or run into any problems, let us know, you can reach us at <hello@hedy.org>, or you can join our [Discord translators channel](https://discord.com/channels/978580085491785769/978653370288050236)
 
-# Important: Code snippets
+# How to help translate Hedy - with GitHub & programming experience
 
+People with programming experience and experience on Github might prefer to translate the files locally. You can do this by simply creating a fork of Hedy and translating files locally. There are two location for the files:
 
+* in /translations, in the po files
+* in /content in yaml files
 
-You should also try to be careful when translating (what we call) variable names, since a variable name needs to be the same across the program. 
-If you want to have two words by a variable name **please do not put spaces in variable names** but use the **_** symbol between your two words. 
-In the examples below you see pieces of code with lots of variables, for example: **choice**, **open_spot** and **spot_1** and their translation from English to another language. 
-Notice the **_** and that the translated name is keept overall the same. 
+In both cases, the ISO language code for your language is the filename (for example: nl.yaml is the text in Dutch). 
 
-![variables1](https://github.com/hedyorg/hedy/assets/127490004/68bf799c-6553-4056-9b1c-878df116af50)
-![variables2](https://github.com/hedyorg/hedy/assets/127490004/d0611de3-7cfb-4107-9364-ed0db18d08f7)
-![variables3](https://github.com/hedyorg/hedy/assets/127490004/5134eaae-ce9f-44bf-a364-8a7dab12166d)
-![variables4](https://github.com/hedyorg/hedy/assets/127490004/ce7d17af-098b-4d1a-8f04-dc96073cbf79)
+Make changes locally, push your branch and create a pull request (PR).
 
+If you have no strong preference, we prefer changes in Weblate, since we will then have all changes together in one PR.
 
-# How to help translate Hedy - with programming experience
+# How to help translate Hedy - workflow 
 
-The easiest way to translate Hedy is by using the translation website of Weblate. You can find it [here.](https://weblate.org/en/) 
-The first time you'll are on the Weblate page you will see something like this: 
-
-<img width="1416" alt="firstimag" src="https://github.com/hedyorg/hedy/assets/127490004/f6ee110d-9b80-4552-9023-8ef9ac72ccfb">
-
-You see many projects you can support by translating, one of them is Hedy. 
-If you see a lock behind its name that means that Hedy is locked for maintenance and translation is (partially) impossible. 
-We will try to prevent this as much as possible. 
-You can click on Hedy to start with this project. 
-You can see different components within Hedy you can work on. 
-For example you can choose **Adventures**:
-
-<img width="1422" alt="posibilities" src="https://github.com/hedyorg/hedy/assets/127490004/7e5854eb-f868-4bc9-872c-cb284aefa247">
-
-On this page you see the progress of every component calculated over all languages. 
-At the time this screenshot was made for example **Tutorials** were translated for 76 %.
-Click on **Languages** top left to get to this:
-
-<img width="1424" alt="languageslist" src="https://github.com/hedyorg/hedy/assets/127490004/b03077f8-2822-47b9-8ec1-268f77e21dc0">
-
-You can choose your language and start translating, choose **Browse**:
-
-<img width="1418" alt="translate1" src="https://github.com/hedyorg/hedy/assets/127490004/4e45f460-acb3-4a92-b114-303e9c073cf6">
-
-You might want to try some specific checks failing or choose the string you want to translate. 
-
-<img width="1168" alt="translatefcheck" src="https://github.com/hedyorg/hedy/assets/127490004/fe99eeca-df9a-4a1d-a1ab-281121d4a7f7">
-<img width="1161" alt="choosestring" src="https://github.com/hedyorg/hedy/assets/127490004/9e6469d7-7855-40ab-b484-b4c279d3e494">
-
-# How to help translate Hedy - troubleshooting 
-
-This is how your Hedy translation is processed. If you are ready with your work, just save it and Weblate will generate a **pull request (PR)** for you, and we will accept that when we can. 
+This is how your Hedy translation is processed. If you are ready with your work, just save it and Weblate will generate a **pull request (PR)** for you, or create a PR manually. We accept the pull requests when we can. 
 If your PR is merged, you can immediately see it on the test environment: hedy-alpha.herokuapp.com.
 
 ![Slide1](https://github.com/hedyorg/hedy/assets/127490004/ece2dc85-74a9-4761-ab58-97882fa4c0c9)
