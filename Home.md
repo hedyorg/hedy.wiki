@@ -12,13 +12,17 @@ Some people say that there are two types of software: software without users who
 
 ## Learning more about Hedy before your first contribution
 
-If you are a programmer, you will probably want to start programming, or maybe even cleaning stuff up. We understand! But the best thing to do it so get to know the Hedy product first. Our most successful contributors fall in love with the idea, goals and philosophy of Hedy first, and look around to see where help is needed. Our lesser successful contributors find small issues that bugs them and submit pull requests without issues that we created. If you are looking for a project to contribute to without getting to know the product, the project, the team, and design philosophy, this is probably not the project for you. 
+If you are a programmer, you will probably want to start programming, or maybe even cleaning stuff up. We understand! But the best thing to do it so get to know the Hedy product first. Our most successful contributors fall in love with the idea, goals and philosophy of Hedy first, and look around to see where help is needed. Less successful contributors find small issues that bugs them and submit pull requests without issues that we created. If you are looking for a project to contribute to without getting to know the product, the project, the team, and design philosophy, this is probably not the project for you. 
 
 A great first step is to watch an overview of Hedy and its history as [presented on Strangeloop in 2022](https://www.youtube.com/watch?v=fmF7HpU_-9k). 
 
 ## Getting started on your first contribution
 
-Before you submit a pull request, understand that anything you submit will cost energy from the contributors. So you might think you are helpful with a tiny change fixing a tiny typo, or with cleanup of the whole code base, but someone will have to read it, evaluate it and merge it. So we ask you to first make changes that are actually needed. It is therefore the best step to to explore open issues labeled either good-first-issue or approved (FH: TODO, add links). For any of these, we'd be happy to get pull requests for, and we are happy to help out to get you started on working! If you want to work on an open issue without these labels, reach out to us on [Discord](https://discord.gg/8yY7dEme9r) first to prevent disappointment if we close unwanted pull requests.
+Before you submit a pull request, understand that anything you submit will cost energy from the contributors. So you might think you are helpful with a tiny change fixing a tiny typo, or with cleanup of the whole code base, but someone will have to read it, evaluate it and merge it. So we ask you to first make changes that are actually needed. It is therefore the best step to to explore these two categories of issues:
+* [Good first issues](https://github.com/hedyorg/hedy/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are issues that we think are doable for people new to the project.
+* [Approved](https://github.com/hedyorg/hedy/issues?q=is%3Aopen+is%3Aissue+label%3Aapproved) are issues we have decided we want to move forward.
+
+For any issue in these two categories, we'd be happy to get pull requests for, and we are happy to help out to get you started on working! If you want to work on an open issue without these labels, reach out to us on [Discord](https://discord.gg/8yY7dEme9r) first to prevent disappointment if we close unwanted pull requests.
 
 ## How do I communicate with the team?
 
