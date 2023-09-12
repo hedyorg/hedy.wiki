@@ -2,7 +2,7 @@ Welcome to the Hedy Developer Guide! This wiki will help you to contribute to He
 
 ## Community Guidelines
 
-This is a project in which we communicate with each other in a nice and constructive way. Negative comments on people, code, or anything else are not allowed. Everyone in this repo, whether that are volunteer contributors, students, teachers or people that sometime work on Hedy in a paid capacity, is doing their best. If you find bugs, assume someone tried to do better. If you see code written in a way that you'd never do or recommend, assume it is written by a beginner or someone on a tight deadline. I am sure you too have done such things! We call the assumption that stuff is as it is, and asking questions rather than making judgements "the Hedy way" and behaving like that matters to us all personally. 
+Hedy is a project in which we communicate with each other in a nice and constructive way. Negative comments on people, code, or anything else are not allowed. Everyone in this repo, whether that are volunteer contributors, students, teachers or people that sometime work on Hedy in a paid capacity, is doing their best. If you find bugs, assume someone tried to do better. If you see code written in a way that you'd never do or recommend, assume it is written by a beginner or someone on a tight deadline. I am sure you too have done such things! We call the assumption that stuff is as it is, and asking questions rather than making judgements "the Hedy way" and behaving like that matters to us all personally. 
 
 ## Some historical context of Hedy
 
@@ -10,33 +10,27 @@ Hedy was started as a small prototype by [Felienne](https://github.com/felienne)
 
 Some people say that there are two types of software: software without users whose source code in a pristine state, and software with users and a lot of issues in code quality. We surely are the latter!
 
-## How do I get started
+## Learning more about Hedy before your first contribution
 
 If you are a programmer, you will probably want to start programming, or maybe even cleaning stuff up. We understand! But the best thing to do it so get to know the Hedy product first. Our most successful contributors fall in love with the idea, goals and philosophy of Hedy first, and look around to see where help is needed. Our lesser successful contributors find small issues that bugs them and submit pull requests without issues that we created. If you are looking for a project to contribute to without getting to know the product, the project, the team, and design philosophy, this is probably not the project for you. 
 
-A great first step is to watch an overview of Hedy and its history as (presented on Strangeloop in 2022)[https://www.youtube.com/watch?v=fmF7HpU_-9k]. A next step is to explore open issues labeled either good-first-issue or approved (FH: TODO, add links). For any of these, we'd be happy to get pull requests for, and we are happy to help out to get you started on working!
+A great first step is to watch an overview of Hedy and its history as (presented on Strangeloop in 2022)[https://www.youtube.com/watch?v=fmF7HpU_-9k]. 
 
+## Getting started on your first contribution
 
-
+Before you submit a pull request, understand that anything you submit will cost energy from the contributors. So you might think you are helpful with a tiny change fixing a tiny typo, or with cleanup of the whole code base, but someone will have to read it, evaluate it and merge it. So we ask you to first make changes that are actually needed. It is therefore the best step to to explore open issues labeled either good-first-issue or approved (FH: TODO, add links). For any of these, we'd be happy to get pull requests for, and we are happy to help out to get you started on working! If you want to work on an open issue without these labels, reach out to us on [Discord](https://discord.gg/8yY7dEme9r) first to prevent disappointment if we close unwanted pull requests.
 
 ## How do I communicate with the team?
 
-
-
-Our main channel of communication is our [Discord](https://discord.gg/8yY7dEme9r), so please join us there and let us know that you want to help out.
-We also have bi-weekly contributors meetings on Tuesdays at 7:30 CET (dates and link are in Discord) where we discuss larger issues and plans.
-
-We hope to see you there and look forward to your contributions!
-
-If you want to get started right away, a good first step is to get Hedy running locally on your machine (see instructions below). 
+We also have bi-weekly contributors meetings on Tuesdays at 7:30 CET (dates and link are in Discord) where we discuss larger issues and plans. Because the Hedy way means communicating with each other in a nice way, we prefer meetings where there is more bandwidth to communicate, including gestures and facial expressions. In between meetings, we sync on Discord. We hope to see you in meetings, and look forward to your contributions!
 
 ## How do decisions get made?
 
-## Issue or Discussion?
+In principle, [Felienne](https://github.com/felienne) is the owner of the Hedy project, the repository and thus makes the final decisions. In practice though, decisions are discussed in Github, Discord and in the meetings, and are made respecting the Hedy philosophy of participatory decision making. Often decisions are made by people who are impacted most, either users or programmers extensively working on features.
 
-## What happens when I make a PR?
+## What happens when I make a pull request (PR)?
 
-When you create a pull request, someone will take a look and see whether all is in order. It really helps if you let us know how to test the PR (this is also documented in the PR template) and if you yourself make sure all is in order by running the tests locally.
+When you create a pull request (PR), someone will take a look and see whether all is in order. It really helps if you let us know how to test the PR (this is also documented in the PR template) and if you yourself make sure all is in order by running the tests locally.
 
 If the PR is approved, it will be merged with a [mergify script](https://github.com/hedyorg/hedy/blob/main/.mergify.yml). Please don't do anything (esp. don't enable auto merge), all will be handled automatically. Mergify will also tell you that when the PR is approved.
 
