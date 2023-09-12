@@ -28,6 +28,8 @@ For any issue in these two categories, we'd be happy to get pull requests for, a
 
 We also have bi-weekly contributors meetings on Tuesdays at 7:30 CET (dates and link are in Discord) where we discuss larger issues and plans. Because the Hedy way means communicating with each other in a nice way, we prefer meetings where there is more bandwidth to communicate, including gestures and facial expressions. In between meetings, we sync on Discord. We hope to see you in meetings, and look forward to your contributions!
 
+The core team uses the [Project Board](https://github.com/orgs/hedyorg/projects/1/views/5) to keep track of what we are currently working on, and [Discussions](https://github.com/hedyorg/hedy/discussions) to organize things that we are considering. Feel free to browse these to get a sense for what is going on. 
+
 ## How do decisions get made?
 
 In principle, [Felienne](https://github.com/felienne) is the owner of the Hedy project, the repository and thus makes the final decisions. In practice though, decisions are discussed in Github, Discord and in the meetings, and are made respecting the Hedy philosophy of participatory decision making. Often decisions are made by people who are impacted most, either users or programmers extensively working on features.
