@@ -1,4 +1,6 @@
-# Translation basics (read this first!)
+This page help to get you started if you want to translate Hedy.
+
+# Translation basics 
 
 Hedy is now (partly) available in different languages but we'd love to support more languages and complete the ones we have! Translating is hard work, but not hard. No programming experience is needed, but it takes a bit of effort to know how to translate. We use an external tool called Weblate (explain in depth below) for translation.
 
