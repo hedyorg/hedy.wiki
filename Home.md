@@ -14,7 +14,7 @@ Some people say that there are two types of software: software without users who
 
 If you are a programmer, you will probably want to start programming, or maybe even cleaning stuff up. We understand! But the best thing to do it so get to know the Hedy product first. Our most successful contributors fall in love with the idea, goals and philosophy of Hedy first, and look around to see where help is needed. Our lesser successful contributors find small issues that bugs them and submit pull requests without issues that we created. If you are looking for a project to contribute to without getting to know the product, the project, the team, and design philosophy, this is probably not the project for you. 
 
-A great first step is to watch an overview of Hedy and its history as (presented on Strangeloop in 2022)[https://www.youtube.com/watch?v=fmF7HpU_-9k]. 
+A great first step is to watch an overview of Hedy and its history as [presented on Strangeloop in 2022](https://www.youtube.com/watch?v=fmF7HpU_-9k). 
 
 ## Getting started on your first contribution
 
