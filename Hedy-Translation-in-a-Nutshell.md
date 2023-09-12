@@ -52,7 +52,7 @@ When translating, it is important to leave the curlies in and leave the keywords
 
 This is the general workflow:
 
-![image](https://github.com/hedyorg/hedy/assets/1003685/170aa213-c940-45f5-b628-f4bc5dec298f)
+<img width="295" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/170aa213-c940-45f5-b628-f4bc5dec298f">
 
 If none of this means anything to you, don't worry and continue reading below. Just know that everything you translate will magically be send to us and will show up on the website after a while!
 
@@ -177,12 +177,11 @@ Make changes locally, push your branch and create a pull request (PR).
 
 If you have no strong preference, we prefer changes in Weblate, since we will then have all changes together in one PR.
 
-# How to help translate Hedy - workflow 
 
-This is how your Hedy translation is processed. If you are ready with your work, just save it and Weblate will generate a **pull request (PR)** for you, or create a PR manually. We accept the pull requests when we can. 
-If your PR is merged, you can immediately see it on the test environment: hedy-alpha.herokuapp.com.
 
-![Slide1](https://github.com/hedyorg/hedy/assets/127490004/ece2dc85-74a9-4761-ab58-97882fa4c0c9)
+# For Advanced reader/maintainers
+
+The remainder of this document covers a few more advanced topics related to translations. Of course you are free to read all of it, but it is not needed to know these things for regular translators (so don't worry if you don't get it at all!)
 
 ### Fixing Weblate Merge conflicts 
 
