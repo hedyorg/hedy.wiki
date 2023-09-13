@@ -1,6 +1,6 @@
 This page will help you get started programming on Hedy. Make sure that before you do so, you must get to know the product and project a bit better. You can find this info on the [Wiki homepage](https://github.com/hedyorg/hedy/wiki) We are not served by contributors without a deep grounding in what we are trying to build.
 
-# Contributing to Hedy
+# Running Hedy to make changes
 
 The easiest way to get a working development environment to work on Hedy is through [Github Codespaces](https://github.com/features/codespaces).
 
@@ -10,7 +10,7 @@ This will open up a VS Code instance in the browser and allow you to work on the
 
 Github Codespaces is only free for a certain amount of CPU-hours each month, so if you want to work on Hedy regularly, it might be better to run Hedy on your machine.
 
-# Run Hedy on your machine
+## Run Hedy on your machine
 
 If you want to run the website locally and would prefer to use Docker you can build a container with:
 
@@ -30,17 +30,15 @@ docker exec -it hedy bash
 ```
 
 
-Run Hedy on your machine
-------------
 
-**With Docker, VSCode and its Remote Container Extension**
+## With Docker, VSCode and its Remote Container Extension
 
 VS Code has a great Dev Containers extension that allows you to connect the IDE to a development (docker) container. More info can be found on https://code.visualstudio.com/docs/devcontainers/containers
 
 After opening this repo in VS Code, they will ask whether you want to open this folder in a container. Do this and you will have a working environment in which you can develop Hedy.
 
 
-**Local installation**
+## Local installation
 
 If you are going to contribute to the code of Hedy, you will probably want to run the code on your own computer. For this you need to:
 - install Python 3.7 or higher;
