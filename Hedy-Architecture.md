@@ -8,6 +8,34 @@ When running Hedy code from the webpage, the Hedy code is converted (transpiled)
 
 ![architecture1](https://user-images.githubusercontent.com/1003685/232801866-6ced0434-b23f-4fc8-858c-ac16ea2ee608.jpeg)
 
+## Transpiling
+
+Transpiling/transpilation means to generate code in one high-level language into another, in our case from Hedy to Python. 
+
+It is an alternative to compiling/compilation, meaning to translate from a high-level language into bytecode (as for example C does) and interpreting, which means executing the language on a runtime directly (as Python does).
+
+### From Hedy to Python
+
+The global idea of Hedy is that we transpile Hedy code to Python code by adding syntactic elements when they are missing. In the code base, this works in steps:
+
+1. Hedy code is parsed based on the relevant grammar, creating an AST. This is done using the open source Lark parser.
+2. Validity of the code is checked with the IsValid() function
+3. If the code is valid, it is transformed into Python with the relevant function.
+
+This logic all resides in hedy.py.
+
+The transpilation of Hedy code to Python is a stepwise process. Firstly the code is parsed using Lark, resulting in an AST. The AST is then scanned for invalid rules. If these appear in the tree, the Hedy program is invalid and an error message will be generated. Secondly, a lookup table with all variable names occuring in the program is extracted from the AST. Finally, the AST is transformed into Python by adding needed syntax such as brackets.
+
+### Skipping Faulty Code
+
+When the AST is scanned for invalid rules and actually contains an error, an exception is thrown.
+We catch the exception and transpile the code again but this time we allow 'invalid' code that we are going to skip.
+If this also fails, we raise the original exception, if it succeeds,
+the error(s) will be caught by the source-mapper and therefore be mapped.
+We go through all the errors and transpile again without allowing 'invalid' code, we ultimately get the original exception per mapping.
+This we return to the user along-side the partially functional code.
+
+
 ## Technologies
 
 The technologies used in building Hedy are the following:
