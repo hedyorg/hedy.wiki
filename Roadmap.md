@@ -4,12 +4,17 @@ There are a lot of issues on this repo, and not all of them are of the same impo
 
 There is a lot we are already doing quite well, better than some other languages. We have internationalized keywords and variables and some numeric systems. However, there are a lot of things we can still improve. Most notable, we are now working on a big overhaul to replace our editor Ace with CodeMirror, since Ace has some fundamental flaws making it impossible to properly edit Arabic text. 
 
-Issues and PRs related to this subproject are gathered on the [Localization project](https://github.com/orgs/hedyorg/projects/1/views/3)
+Issues and PRs related to this subproject are gathered on the [Localization project board](https://github.com/orgs/hedyorg/projects/1/views/3)
 
 ## Teacher happiness
 
 Some people see Hedy as a tool for kids/learners, but we view teachers as our main customers. Therefore, we want to make sure they feel at home in the platform, with a great UI, clear teacher facing documentation and features that they care about.
 
-Issues and PRs related to this subproject are gathered on the [Teacher project](https://github.com/orgs/hedyorg/projects/1/views/3)
+Issues and PRs related to this subproject are gathered on the [Teacher project board](https://github.com/orgs/hedyorg/projects/1/views/2)
 
+## Help contributors
+
+We want to improve code quality and docs to make it easier for people to help us.
+
+Issues and PRs related to this subproject are gathered on the [Contributors project board](https://github.com/orgs/hedyorg/projects/1/views/16)
 
