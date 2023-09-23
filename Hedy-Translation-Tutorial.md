@@ -6,7 +6,7 @@ Hedy is now (partly) available in different languages but we'd love to support m
 
 ## Getting in touch with the Hedy team
 
-Translation can be complicated, so if you have any questions or run into any problems, please reach out to us in the [Discord translators channel](https://discord.com/channels/978580085491785769/978653370288050236), that our preferred way of communication.
+Before we dive into details, know that translation can be a bit cumbersome, so if you have any questions or run into any problems, please reach out to us in the [Discord translators channel](https://discord.com/channels/978580085491785769/978653370288050236), that our preferred way of communication.
 Alternatively, you can also reach us at <hello@hedy.org> but tends to be slower.
 
 We regularly add content in English, and sometimes we make changes based on our own teaching experience. If you want to stay up to date with new content, register for the [newsletter for translators](https://hedy.org/subscribe) and we will let you know when new texts are there.
