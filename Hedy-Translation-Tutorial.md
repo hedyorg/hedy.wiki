@@ -4,6 +4,13 @@ This page help to get you started if you want to translate Hedy.
 
 Hedy is now (partly) available in different languages but we'd love to support more languages and complete the ones we have! Translating is hard work, but not hard. No programming experience is needed, but it takes a bit of effort to know how to translate. We use an external tool called Weblate (explain in depth below) for translation.
 
+## Getting in touch with the Hedy team
+
+Translation can be complicated, so if you have any questions or run into any problems, please reach out to us in the [Discord translators channel](https://discord.com/channels/978580085491785769/978653370288050236), that our preferred way of communication.
+Alternatively, you can also reach us at <hello@hedy.org> but tends to be slower.
+
+We regularly add content in English, and sometimes we make changes based on our own teaching experience. If you want to stay up to date with new content, register for the [newsletter for translators](https://hedy.org/subscribe) and we will let you know when new texts are there.
+
 ## What does translation mean?
 
 There are different parts of Hedy that have been translated. 
