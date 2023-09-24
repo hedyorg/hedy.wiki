@@ -6,13 +6,13 @@ Hedy is a project in which we communicate with each other in a nice and construc
 
 ## Some historical context of Hedy
 
-Hedy was started as a small prototype by [Felienne](https://github.com/felienne). It was not necessarily made as a large open source project with many users and contributors and some decisions were made for pragmatic reasons, or sometimes without reasons at all (more on that later on (FH: TODO). So you might frown about some decisions here and there, and so do we sometimes! From there, a lot of people started to contribute without a lot of strategy or process, so code looks very differently in different places of the codebase, and we are still working to get that to a more professional level. 
+Hedy was started as a small prototype by [Felienne](https://github.com/felienne). It was not necessarily made as a large open source project with many users and contributors and some decisions were made for pragmatic reasons, or sometimes without reasons at all. So you might frown about some decisions here and there, and so do we sometimes! From there, a lot of people started to contribute without a lot of strategy or process, so code looks very differently in different places of the codebase, and we are still working to get that to a more professional level. 
 
 Some people say that there are two types of software: software without users whose source code in a pristine state, and software with users and a lot of issues in code quality. We surely are the latter!
 
 ## Learning more about Hedy before your first contribution
 
-If you are a programmer, you will probably want to start programming, or maybe even cleaning stuff up. We understand! But the best thing to do it so get to know the Hedy product first. Our most successful contributors fall in love with the idea, goals and philosophy of Hedy first, and look around to see where help is needed. Less successful contributors find small issues that bugs them and submit pull requests without issues that we created. If you are looking for a project to contribute to without getting to know the product, the project, the team, and design philosophy, this is probably not the project for you. 
+If you are a programmer, you will probably want to start programming, or maybe even cleaning stuff up. We understand! But the best thing to do it so get to know the Hedy product first. Our most successful contributors fall in love with the idea, goals and philosophy of Hedy first, and look around to see where help is needed. Less successful contributors find small issues that bug them and submit pull requests without looking at issues that we created. While that might seem useful, it will overwhelm us and draw attention away from other things. If you are looking for a project to contribute to without getting to know the product, the project, the team, and design philosophy, this is probably not the project for you. 
 
 A great first step is to watch an overview of Hedy and its history as [presented on Strangeloop in 2022](https://www.youtube.com/watch?v=fmF7HpU_-9k). 
 
