@@ -2,11 +2,13 @@ Welcome to the Hedy Developer Guide! This wiki will help you to contribute to He
 
 ## Community Guidelines
 
-Hedy is a project in which we communicate with each other in a nice and constructive way. Negative comments on people, code, or anything else are not allowed. Everyone in this repo, whether that are volunteer contributors, students, teachers or people that sometime work on Hedy in a paid capacity, is doing their best. If you find bugs, assume someone tried to do better. If you see code written in a way that you'd never do or recommend, assume it is written by a beginner or someone on a tight deadline. I am sure you too have done such things! We call the assumption that stuff is as it is, and asking questions rather than making judgements "the Hedy way" and behaving like that matters to us all personally. 
+Hedy is a project in which we communicate with each other in a nice and constructive way. Negative comments on people, code, or anything else are not allowed. Everyone in this repo, whether that are volunteer contributors, students, teachers or people that sometime work on Hedy in a paid capacity, is doing their best. If you find bugs, assume someone tried to do better. If you see code written in a way that you'd never do or recommend, assume it is written by a beginner or someone on a tight deadline. I am sure you too have done such things! 
+
+We call the assumption that code is as it is for a reason, and asking questions rather than making judgements "the Hedy way". Behaving like that matters to us all personally. 
 
 ## Some historical context of Hedy
 
-Hedy was started as a small prototype by [Felienne](https://github.com/felienne). It was not necessarily made as a large open source project with many users and contributors and some decisions were made for pragmatic reasons, or sometimes without reasons at all. So you might frown about some decisions here and there, and so do we sometimes! From there, a lot of people started to contribute without a lot of strategy or process, so code looks very differently in different places of the codebase, and we are still working to get that to a more professional level. 
+Hedy was started as a small prototype by [Felienne](https://github.com/felienne). It was not necessarily made as a large open source project with many users and contributors and some decisions were made for pragmatic reasons, or sometimes without reasons at all. So you might frown about some decisions here and there, and so do we sometimes! Since the release of the frist prototype at the end of 2019, a lot of people started to contribute without a lot of strategy or process, so code looks very differently in different places of the codebase, and we are still working to get that to a more professional level. 
 
 Some people say that there are two types of software: software without users whose source code in a pristine state, and software with users and a lot of issues in code quality. We surely are the latter!
 
@@ -22,7 +24,9 @@ Before you submit a pull request, understand that anything you submit will cost 
 * [Good first issues](https://github.com/hedyorg/hedy/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are issues that we think are doable for people new to the project.
 * [Approved](https://github.com/hedyorg/hedy/issues?q=is%3Aopen+is%3Aissue+label%3Aapproved) are issues we have decided we want to move forward.
 
-For any issue in these two categories, we'd be happy to get pull requests for, and we are happy to help out to get you started on working! If you want to work on an open issue without these labels, reach out to us on [Discord](https://discord.gg/8yY7dEme9r) first to prevent disappointment if we close unwanted pull requests.
+For any issue in these two categories, we'd be happy to get pull requests, and we are happy to help to get you started on working! 
+
+If you want to work on an open issue without these labels, reach out to us on [Discord](https://discord.gg/8yY7dEme9r) first, to prevent disappointment if we close unwanted pull requests.
 
 ## How do I communicate with the team?
 
