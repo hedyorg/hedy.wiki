@@ -29,14 +29,11 @@ After that, you can access bash inside the container with:
 docker exec -it hedy bash
 ```
 
-
-
 ## With Docker, VSCode and its Remote Container Extension
 
 VS Code has a great Dev Containers extension that allows you to connect the IDE to a development (docker) container. More info can be found on https://code.visualstudio.com/docs/devcontainers/containers
 
 After opening this repo in VS Code, they will ask whether you want to open this folder in a container. Do this and you will have a working environment in which you can develop Hedy.
-
 
 ## Local installation
 
@@ -78,7 +75,13 @@ framework) first.
 ```bash
 $ npm install
 ```
-**Running the front end tests**
+
+# Environment variables
+
+* fix_for_weblate -> set this to override broken code snippets to English so Weblate can be merged. See [3873]( https://github.com/hedyorg/hedy/pull/3873)
+* save_snippet_hashes -> set this to generate hashes locally, so testing goes quicker. See [3757](https://github.com/hedyorg/hedy/issues/3757) and [3873](https://github.com/hedyorg/hedy/pull/3873)
+
+# Running the front end tests
 
 We use [Cypress](https://docs.cypress.io/guides/overview/why-cypress) as our front end testing tool. To run the front-end tests you need to go to `/tests/` first:
 
