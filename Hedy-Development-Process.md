@@ -78,7 +78,7 @@ $ npm install
 
 # Environment variables
 
-* fix_for_weblate -> set this to override broken code snippets to English so Weblate can be merged. See [3873]( https://github.com/hedyorg/hedy/pull/3873)
+* fix_for_weblate -> set this to override broken code snippets to English so Weblate can be merged. See [4544]( https://github.com/hedyorg/hedy/pull/4544)
 * save_snippet_hashes -> set this to generate hashes locally, so testing goes quicker. See [3757](https://github.com/hedyorg/hedy/issues/3757) and [3873](https://github.com/hedyorg/hedy/pull/3873)
 
 # Running the front end tests
