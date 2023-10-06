@@ -4,7 +4,28 @@ Welcome to the Hedy Developer Guide! This wiki will help you to contribute to He
 
 Hedy is a project in which we communicate with each other in a nice and constructive way. Negative comments on people, code, or anything else are not allowed. Everyone in this repo, whether that are volunteer contributors, students, teachers or people that sometime work on Hedy in a paid capacity, is doing their best. If you find bugs, assume someone tried to do better. If you see code written in a way that you'd never do or recommend, assume it is written by a beginner or someone on a tight deadline. I am sure you too have done such things! 
 
-We call the assumption that code is as it is for a reason, and asking questions rather than making judgements "the Hedy way". Behaving like that matters to us all personally. 
+We call the assumption that code is as it is, for a good reason, and asking questions rather than making judgements "the Hedy way". Behaving like that matters to us all personally. 
+
+### How to communicate
+
+Understand that many of the people working on Hedy are volunteers that spend their brief time on this planet to help with the Hedy misssion. If we want to keep people involved, it is very important to treat them well!
+
+When you comment on issues or pull requests, "do's" are:
+* Welcome newcomers to the repo (tip: hovering over a PR author will show you if people are new, see image below)
+* Thank people for their efforts
+* Give out compliments for things you like
+* Inquire why things are as they are rather than demand change
+* Offer concrete help in a constructive way
+
+Here is an [exemplary PR review from JPelay](https://github.com/hedyorg/hedy/pull/4584) that shows that we strive for.
+
+This is what a newcomer PR looks like if you hover over the author (from the above PR).
+<img width="445" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/93240937-fd92-41d5-8998-985756881d58">
+
+When you comment on issues or pull requests, "don't's" are:
+* Demand action from the PR author ("You should...", "I want...")
+* Give advice or help when none is asked for, or when none is needed to move the PR forward. If people want input, assume that will ask for it.
+
 
 ## Some historical context of Hedy
 
