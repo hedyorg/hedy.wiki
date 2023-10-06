@@ -10,7 +10,7 @@ We call the assumption that code is as it is, for a good reason, and asking ques
 
 Understand that many of the people working on Hedy are volunteers that spend their brief time on this planet to help with the Hedy misssion. If we want to keep people involved, it is very important to treat them well!
 
-When you comment on issues or pull requests, "do's" are:
+**When you comment on issues or pull requests, "do's" are:**
 * Welcome newcomers to the repo (tip: hovering over a PR author will show you if people are new, see image below)
 * Thank people for their efforts
 * Give out compliments for things you like
@@ -20,9 +20,9 @@ When you comment on issues or pull requests, "do's" are:
 Here is an [exemplary PR review from JPelay](https://github.com/hedyorg/hedy/pull/4584) that shows that we strive for.
 
 This is what a newcomer PR looks like if you hover over the author (from the above PR).
-<img width="445" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/93240937-fd92-41d5-8998-985756881d58">
+<img width="200" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/93240937-fd92-41d5-8998-985756881d58">
 
-When you comment on issues or pull requests, "don't's" are:
+**When you comment on issues or pull requests, "don't's" are:**
 * Demand action from the PR author ("You should...", "I want...")
 * Give advice or help when none is asked for, or when none is needed to move the PR forward. If people want input, assume that will ask for it.
 
