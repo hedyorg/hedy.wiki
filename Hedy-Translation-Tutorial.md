@@ -68,13 +68,18 @@ If none of this means anything to you, don't worry and continue reading below. J
 
 If you understand the above graph, you know that a pull request will be created automatically by Weblate, without effort. If you want your contributions to show up on your GitHub timeline (for example for #hacktoberfest) be sure to log into Weblate with your Github account and it will be connected and show on your profile.
 
+## Hedy team languages
+
+The Hedy team maintains the English and Dutch translations of string, and we do our best to also maintain Spanish. All other languages are community translated, so they can be outdated, as English and Dutch are regularly updated. Content can also be wrong, since translators misunderstood content. If you encounter issues, feel free to make small improvements, there matter too!
+
 ## Errors in snippets
 
 Sometimes, translators make errors in code snippets, this happens and it is not a serious problem. As you can see in the workflow above, we test all snippets automatically. If you make a mistake, the snippet will not be shown on the website. However, it is annoying because the Hedy team will have to fix your mistakes, so if you can avoid them, we would like that. 
 
 A few common reasons that errors occur:
 
-**You have translated keywords in between curlies (as explained above)**
+**You have translated keywords in between curlies**
+This is explained above
 
 **You have inconstantly translated variables**
 
