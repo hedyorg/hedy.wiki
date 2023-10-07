@@ -1,4 +1,4 @@
-This page will help you get started programming on Hedy. Make sure that before you do so, you must get to know the product and project a bit better. You can find this info on the [Wiki homepage](https://github.com/hedyorg/hedy/wiki) We are not served by contributors without a deep grounding in what we are trying to build.
+This page will help you get started programming on Hedy. Make sure that before you do start programming, you understand the Hedy product and project a bit better. You can find that info on the [Wiki homepage](https://github.com/hedyorg/hedy/wiki).
 
 # Running Hedy to make changes
 
