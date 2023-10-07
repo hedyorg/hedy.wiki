@@ -12,6 +12,10 @@ Some people see Hedy as a tool for kids/learners, but we view teachers as our ma
 
 Issues and PRs related to this subproject are gathered on the [Teacher project board](https://github.com/orgs/hedyorg/projects/1/views/2)
 
+## Content management
+
+In a new subproject, we are working to make our community generated content better organized and searchable. Related are [these issues](https://github.com/hedyorg/hedy/labels/content-management).
+
 ## Help contributors
 
 We want to improve code quality and docs to make it easier for people to help us.
