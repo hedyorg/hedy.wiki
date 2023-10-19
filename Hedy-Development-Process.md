@@ -40,19 +40,19 @@ After opening this repo in VS Code, they will ask whether you want to open this 
 If you are going to contribute to the code of Hedy, you will probably want to run the code on your own computer. For this you need to:
 - install Python 3.9 or higher;
 - install Microsoft Visual C++ 14.0 or higher, which you can [download here](https://visualstudio.microsoft.com/visual-cpp-build-tools/)
+
+### Windows machine
+If you're running on a Windows machine make use of WSL2 ([see here for installation](https://learn.microsoft.com/en-us/windows/wsl/install)). This way you'll be running under Linux like most other developers and won't have any trouble with dependencies of packages and provide scripts. The requirements mentioned above are included in the WSL default distribution (Ubuntu).
+Visual Studio Code has seamless integration with WSL. Install it and add extensions for GitHub, Python and YAML. At the left-bottom of your VSCode window, you'll find a green >< sign to connect to WSL. Select the distro you created for Hedy development in the WSL installation. Clone the hedy repository and open the project.
+For the rest you can follow the main path. 
+
+### Preparing environment
 Then, here's how to get started once you have downloaded or cloned the code:
 
 ```bash
 $ python3 -m venv .env
 $ source .env/bin/activate
 (.env) $ pip install -r requirements.txt
-```
-
-Or if you're on Windows in a powershell window with py launcher installed:
-```bash
-> py -m venv .env
-> ./.env/Scripts/activate.ps1
-(.env)> pip install -r requirements.txt
 ```
 
 If you want to run the website version locally, run:
