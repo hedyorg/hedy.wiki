@@ -71,7 +71,7 @@ To run the unit tests:
 
 To run the front-end tests, you need to install the NPM dependencies (which includes Cypress, the front-end test
 framework) first.
-You might need to install NPM first:
+You might need to install NPM (included with nodejs) first:
 ```bash
 sudo apt install nodejs
 ```
