@@ -57,17 +57,21 @@ $ source .env/bin/activate
 
 If you want to run the website version locally, run:
 ```bash
-(.env) $ python app.py
+(.env) $ ADMIN_USER=admin python app.py
 ```
 Your local Hedy version should be available on address `http://0.0.0.0:8080/`. It appears that on some Windows machines this address does not work, make sure the server is still running and try visiting the website on `http://localhost:8080/`.
 
 Additionally, some pages are known to give a type error about string concatenation. This can be fixed by creating an environment variable for the "BASE_URL" and setting it to `http://localhost:8080/`.
 
+A local database can be installed by using `./feed_dev_database.sh`. This contains a number of local users and test data which you can use to test functionality. If you run this while the web server is running, you have to restart the web server / docker container, as the database is loaded into memory on startup. You can log in using e.g. `teacher1`, `student1`, `user`, `admin`. All these users have the password `123456`.
+
 To run the unit tests:
 
 ```bash
-(.env) $ python -m pytest
+(.env) $ python -m pytest -n auto
 ```
+
+The `-n auto` is optional but uses all CPUs on your computer and speeds up testing considerably.
 
 To run the front-end tests, you need to install the NPM dependencies (which includes Cypress, the front-end test
 framework) first.
@@ -267,12 +271,12 @@ The script will only do its job if all the tests pass successfully! So take that
    - This route requires a session of an user that is marked as teacher, otherwise it returns 403.
    - The class must be owned by the user, otherwise it returns 404.
 
-- `GET /class/ID/join/LINK
+- `GET /class/ID/join/LINK`
    - This route requires a session of an user, otherwise it returns 403.
    - The route adds the user as a student of the class.
    - The route returns a 302 to redirect the user that joined to `/profile`.
 
-- `DELETE /class/ID/student/STUDENT_ID
+- `DELETE /class/ID/student/STUDENT_ID`
    - This route requires a session of an user that is marked as teacher, otherwise it returns 403.
    - The class must be owned by the user, otherwise it returns 404.
    - The route removes a student from a class. This action can only be done by the teacher who owns the class.
