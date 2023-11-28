@@ -2,9 +2,9 @@ Welcome to the Hedy Architecture document. Here we try to describe (in a lot of 
 
 ## High-level overview
 
-The basic idea of Hedy is that we allow learners to write code using the Hedy syntax, in the browser. The webpages are rendered by Flask (a Python web framework), using templates in Jinja. 
+The basic idea of Hedy is that we allow learners to write code using the Hedy syntax, in a web page. The code page, and other web pages, are rendered by Flask (a Python web framework), using templates in Jinja.
 
-When running Hedy code from the webpage, the Hedy code is converted (transpiled) into Python on the server side, using the Lark parser framework. The transpiled Python code is send to the front-end and ran in the front-end using Skulpt a Python interpreter written in JavaScript. 
+When running Hedy code from the webpage, the Hedy code is converted (transpiled) into Python on the server side, using the Lark parser framework. The transpiled Python code is sent to the front-end and run in the front-end using Skulpt, a Python interpreter written in JavaScript.
 
 ![architecture1](https://user-images.githubusercontent.com/1003685/232801866-6ced0434-b23f-4fc8-858c-ac16ea2ee608.jpeg)
 
