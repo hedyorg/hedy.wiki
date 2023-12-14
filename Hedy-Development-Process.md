@@ -285,7 +285,20 @@ The script will only do its job if all the tests pass successfully! So take that
    - If there's a class with a LINK_ID, this route will redirect you with a 302 to the full URL for prejoining a class.
 
 ## DynamoDB
+### Important note
+If you create a new table or add new fields to an existing table, please make sure that you think about the type of data you're storing. Consider the following questions:
+1. What is the usage of the newly added fields?
+2. Would these fields ever be used as indexes of the new/existing table?
+3. What is the best data type that these fields should have?
 
+The previous questions should help with better planning and possibly mitigating migration issues. For instance, if you add a new field that is called `is_public` to a table called `adventures`, and after considering the previous questions, you would have to choose the data type to be either a string or an integer, and **not** a boolean. 
+
+### Supported index types by DynamoDB
+- Binary: not boolean but actual binary data!
+- String: normal strings; e.g., `id` or `username`
+- Number: an integer; e.g., 1 or 0 to simulate a boolean index.
+
+### Tables
 ```
 table users:
     username:             STRING (main index)
