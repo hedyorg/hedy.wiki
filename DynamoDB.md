@@ -50,7 +50,7 @@ This table also uses a sort key in addition to a partition key:
 | id#level (PK) | week (SK) | id         | level | finished | scores | 
 |---------------|-----------|------------|-------|---------|--------|
 | hedy#1        | 2023-31   | hedy       | 1     | 1 | `[ 60 ]` | 
-| felienne#3    | 2022-08   | felienne   | 3     | 0 | `` |
+| felienne#3    | 2022-08   | felienne   | 3     | 0 |  |
 | felienne#3    | 2022-09   | felienne   | 3     | 1 | `[ 95 ]` |
 | felienne#3    | 2022-10   | felienne   | 3     | 1 | `[ 100 ]` |   
 | student123#9  | 2023-23   | student123 | 9     | 1 | `[ 40, 80 ]` |
