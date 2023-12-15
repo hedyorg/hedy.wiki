@@ -92,8 +92,10 @@ Below is a list of the most important API calls, and the equivalents in the Hedy
 | [UpdateItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html) | `TABLE.update(key, updates)` | Updates some fields of a single row in the table, leaving the rest of the row unaffected if it already exists. Updates can overwrite fields with new values, but can also do in-place updates like increment a field, or add an element to a list or set. Returns the new values. (DynamoDB can also do *conditional* updates, those are not supported in our abstraction layer just yet). | 
 | [DeleteItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteItem.html) | `TABLE.delete(key)` | Delete a row from the table. |
 | [GetItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html) | `TABLE.get(key)` | Return a single row given a full primary key (partition key + sort key) | 
+| [BatchGetItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_BatchGetItem.html) | `TABLE.batch_get(keys)` | Retrieve multiple rows in parallel. `keys` must be a list of key dicts, or a dictionary mapping a string identifier to a key dict; the return value will be in the same format. |
 | [Query](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html) | `TABLE.get_many(key)` | `key` must contain the partition key, and may contain an equality or comparison condition on the sort key. Returns one or more rows, depending on the query and the table schema. | 
 | [Scan](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html) | `TABLE.scan()` | Return all items from the table. There is no filtering. |
+|  | `TABLE.del_many(key)` | First query all items for a given key, then delete them all one by one. |
 
 # Indexes
 
