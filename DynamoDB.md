@@ -82,7 +82,18 @@ In order to pick effective keys, it's useful to think about the queries you're g
 
 # Operations
 
-(TODO)
+DynamoDB doesn't work by executing SQL statements. Instead, you can perform a [set of network API calls](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Operations_Amazon_DynamoDB.html) against the database to write or read data. In Hedy, we have an abstraction layer that we program against, which will perform those API calls for you. 
+
+Below is a list of the most important API calls, and the equivalents in the Hedy code base:
+
+| DynamoDB API | Hedy API | Description | 
+|--------------|----------|-------------|
+| [PutItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_PutItem.html) | `TABLE.put(data)` / `TABLE.create(data)`  | Write a row to the table at once. Will completely overwrite all fields in the row if a row with the same key already exists in the table. |
+| [UpdateItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_UpdateItem.html) | `TABLE.update(key, updates)` | Updates a single row in the table, leaving the rest of the row unaffected if it already exists. Updates can overwrite fields with new values, but can also do in-place updates like increment a field, or add an element to a list or set. Returns the new values. (DynamoDB can also do *conditional* updates, those are not supported in our abstraction layer just yet). | 
+| [DeleteItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_DeleteItem.html) | `TABLE.delete(key)` | Delete a row from the table. |
+| [GetItem](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_GetItem.html) | `TABLE.get(key)` | Return a single row given a full primary key (partition key + sort key) | 
+| [Query](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Query.html) | `TABLE.get_many(key)` | `key` must contain the partition key, and may contain an equality or comparison condition on the sort key. Returns one or more rows, depending on the query and the table schema. | 
+| [Scan](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html) | `TABLE.scan()` | Return all items from the table. There is no filtering. |
 
 # Indexes
 
