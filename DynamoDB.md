@@ -27,7 +27,7 @@ When you create a table, you declare at least one of your fields to be the *part
 The roles are as follows:
 
 - **Partition key**: every table must have a partition key, and every query to the table must also include a value for the partition key (see the `Query` operation below). Partition keys are typically values like unique identifiers.
-- **Sort key**: a sort key is optional: tables may not have a sort key, and even if they have a sort key, you don't have to provide a sort key when querying the table. When you retrieve multiple elements from a table, they will always be ordered by the sort key, in either ascending or descending order. When you query a table, you can restrict the query by use a condition like `==` (equals) on a sort key, but you can also use a condition like `>=` or `<`. Sort keys are typically used for data with an ordering, like timestamps.
+- **Sort key**: a sort key is optional: tables may not have a sort key, and even if they have a sort key, you don't have to provide a sort key when querying the table. When you retrieve multiple elements from a table, they will always be ordered by the sort key, in either ascending or descending order. When you query a table, you can restrict the query by use a condition like `==` (equals) on a sort key, but you can also use a condition like `>=` or `<`. Sort keys are typically used for data with an inherent sort order, like timestamps or sequential numbers.
 
 The combination of partition key and sort key (if you are using both), must be unique. If you are not using a sort key, then the partition key must be unique by itself.
 
