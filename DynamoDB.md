@@ -97,6 +97,8 @@ Below is a list of the most important API calls, and the equivalents in the Hedy
 | [Scan](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_Scan.html) | `TABLE.scan()` | Return all items from the table. There is no filtering. |
 |  | `TABLE.del_many(key)` | First query all items for a given key, then delete them all one by one. |
 
+All DynamoDB operations are paginated: you don't necessarily get *all* records in one call: every call will return up to 1 MB of data. Every call that can return more than one row takes an optional `pagination_token` parameter, and every return object will have a `next_page` field if there are more pages to be retrieved. You can also use the `ScanIterator` or `QueryIterator` objects to have the pagination automatically performed for you.
+
 # Indexes
 
 (TODO)
