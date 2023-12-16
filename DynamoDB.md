@@ -66,8 +66,8 @@ This table has a partition key on the column `id#level` and a sort key on the co
 Because we have a sort key, we now have the option to query this data in multiple ways:
 
 - Given a user, level and week, we can query for the single row that has the user's scores for that combination.
-- Given just a user and a level, we can query for all of their test scores on that level over all time: this query will return all rows for a given `id#level` value, in ascending order of `week`.
-- We can also do partial queries over the week data of each user. For example, we can add conditions like `starts_with(week, '2022-')` to get all rows in a particular year, or `week >= '2022-40'` to get all quiz statistics since a particular week.
+- Given just a user and a level, we can query for all of their test scores on that level over all time: this query will return all rows for a given `id#level` value, in ascending or descending order of `week`.
+- We can also do partial queries over the week data of each user. For example, we can add conditions like `starts_with(week, '2022-')` to get all rows in a particular year, or `week <= '2022-40', reverse=True` to get all quiz statistics just before a particular week, most recent ones first.
 
 ## Designing tables
 
