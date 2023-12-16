@@ -18,6 +18,8 @@ Fields in DynamoDB can have the following types:
 - `dict` (a mapping of string to any value of supported type)
 - `set` of all numbers, `set` of all strings, `set` of all binary values (no duplicates)
 
+Even though non-key fields can be of any type, and you can mix types (one row could have a field `public` set to `True`, and another row could have the field `public` set to `1`, or `level` could be the number `1` in one table but the string `"1"` in another), it's usually just a good idea to stick to a consistent set of data types.
+
 ## Table keys
 
 When you create a table, you declare at least one of your fields to be the *partition key*, and you can optionally declare one of the fields to be the *sort key*. The combination of these fields must be unique for every row. The types of the fields that are designated as keys must be one of `string`, `number` or `binary data`. 
