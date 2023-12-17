@@ -285,6 +285,9 @@ The script will only do its job if all the tests pass successfully! So take that
    - If there's a class with a LINK_ID, this route will redirect you with a 302 to the full URL for prejoining a class.
 
 ## DynamoDB
+
+Hedy uses DynamoDB. If this you're not used to this database, [read this page first](https://github.com/hedyorg/hedy/wiki/DynamoDB).
+
 ### Important note
 If you create a new table or add new fields to an existing table, please make sure that you think about the type of data you're storing. Consider the following questions:
 1. What is the usage of the newly added fields?
