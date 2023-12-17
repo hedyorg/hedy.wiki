@@ -103,7 +103,26 @@ All DynamoDB operations are paginated: you don't necessarily get *all* records i
 
 # Indexes
 
-(TODO)
+You can only query a table by searching with a literal partition key value, and optionally a condition on the sort key. But what if you want to search using a non-key value? 
+
+The answer is that you can add an *index* on other fields. You can think of indexes as an additional copy of the table's data, except using a different partition key and sort key. Whenever you add a row to the base table, the new row is automatically copied to the index table as well.
+
+This analogy is very literal: every index stores an additional copy of the table data. With one index, the table data takes up 2x the disk space, with 2 indexes it takes up 3x the disk space, etc. If the table can grow every large and you want to avoid storing all table data multiple times, you can do one of the following things:
+
+- Store only the base table indexes. That way, you can perform a search in the index, and then use the keys you found to lookup the full row in the base table.
+- Store only select fields from the base table that you know you will need on the page where you query the index. When you create the index, you specify what fields to copy over.
+
+When you create an index, you should also add the information for the index to the `database.py` file in Hedy. 
+The `get_many()` operation will automatically query from the index if you pass a key that is declared as indexed. For example:
+
+```py
+USERS.get_many({ "username": "hedy" })       # Will query the base table
+USERS.get_many({ "email": "hedy@hedy.org" }) # Will automatically use the email-index 
+```
+
+There is one difference between indexes and the base table: even if the index only has a partition key and no sort key, `get_many()` can still return more than one item. It will return all items that have that value in the record. The records will be returned in no particular order; if you want to guarantee an order, add a sort key.
+
+Just like regular table keys, the fields in an index must be of type `string`, `number` or `binary data`. In particular: `boolean` is not a valid index key type. If you have a boolean field in your data that you would like to add an index on (for example, `public`), store `0`/`1` instead of `False`/`True`.
 
 # Differences with SQL databases
 
