@@ -18,7 +18,7 @@ Fields in DynamoDB can have the following types:
 - `dict` (a mapping of string to any value of supported type)
 - `set` of all numbers, `set` of all strings, `set` of all binary values (no duplicates)
 
-Even though non-key fields can be of any type, and you can mix types (one row could have a field `public` set to `True`, and another row could have the field `public` set to `1`, or `level` could be the number `1` in one table but the string `"1"` in another), it's usually just a good idea to stick to a consistent set of data types.
+Even though non-key fields can be of any type, and you can mix types (one row could have a field `public` set to `True`, and another row could have the field `public` set to `1`, or `level` could be the number `1` in one table but the string `"1"` in another), it's usually just a good idea to stick to a consistent set of data types. If you want to change the type of a column, you will have to update your code to write the new type and support reading the old and new type both until all old data has been rewritten to the new type.
 
 ## Table keys
 
@@ -101,6 +101,8 @@ Below is a list of the most important API calls, and the equivalents in the Hedy
 
 All DynamoDB operations are paginated: you don't necessarily get *all* records in one call: every call will return up to 1 MB of data. Every call that can return more than one row takes an optional `pagination_token` parameter, and every return object will have a `next_page` field if there are more pages to be retrieved. You can also use the `ScanIterator` or `QueryIterator` objects to have the pagination automatically performed for you.
 
+The DynamoDB abstraction layer we use in Hedy has local emulation of the database. When Hedy is running on your own computer, the data is stored and read from `dev_database.json`. When Hedy is deployed to Heroku, it will run against real DynamoDB instances. You can work locally, but when you make changes to the database definition in code you have to make sure the real alpha and production databases have been updated before you deploy.
+
 # Indexes
 
 You can only query a table by searching with a literal partition key value, and optionally a condition on the sort key. But what if you want to search using a non-key value? 
@@ -126,8 +128,37 @@ Just like regular table keys, the fields in an index must be of type `string`, `
 
 # Differences with SQL databases
 
-(TODO)
+Some things that you can do with SQL databases, are not possible with DynamoDB. The most important ones are:
 
-# How do I...?
+- *Change the primary key on a table*: in an SQL database, you can change the primary key fields, as long as the new field is still unique. In DynamoDB, you have to create a new table with the new key fields, and copy all data from the old table to the new table.
+- *Update multiple records in one API call*: DynamoDB only allows updating one record per API call. If you want to do a mass update across a number of records, you will have to write a `for` loop.
+- *Joins*: you can only query one table at a time. If you want to combine data from multiple tables, you have to manage the individual queries yourself and combine the data in Python.
 
-(TODO)
+Worth mentioning:
+
+- *Transactions*: DynamoDB does support a limited form of transactions, but this is not currently implemented in our abstraction layer.
+
+# How do I do a data migration?
+
+When you need to make backwards incompatible changes to a table (such as changing the key schema, or changing the type of a column), you have to create a new table and need to copy the data over from the old table. 
+
+There are 4 ways you can approach this:
+
+1. Create the new table, deploy the code that uses the new table. Don't copy the data; you lose whatever's currently in the table.
+2. Create the new table, deploy the code that uses the new table. As quick as you can, run a script that copies data from the old to the new table; there will be a period of time during which users may see a weird state of the website in which their data is gone. 
+3. Create the new table, take down the website while you run the migration script, then deploy the new code that uses the new table, and bring the website back up; users will not see a weird state, they just won't see the website at all.
+4. Do a multi-step deployment in which the old and new table are in use all the time; in this approach, there is no weird state, no downtime, and no time pressure to do any type of migration scripting quickly, but it takes more time to complete the process overall.
+
+A safe multi-step deployment that includes data migration looks like this:
+
+1. Create the new table
+2. Update the code to read from both the new and old table, but write only to the new table and delete rows from the old table
+3. Deploy this code
+4. Run the migration script that copies or moves data from the old to the new table
+5. Update the code to remove all references to the old table
+6. Deploy this code
+7. Delete the old table from the database
+
+At every point of this process, the code and database are in a consistent state with each other, and you can proceed through these steps at any desired pace.
+
+(This process of safe multi-step deployments is not specific to DynamoDB: it applies any time you need to make a change to an external system and a change to your code, and they need to be deployed in lock-step. The same thing would happen if you were going to change the type of a column in an SQL database, for example.)
