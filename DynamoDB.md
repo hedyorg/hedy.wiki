@@ -170,7 +170,7 @@ At every point of this process, the code and database are in a consistent state 
 * It's easiest if a data migration script is *idempotent*. That means we can run it as often as we want and it won't change the outcome. For every record, the migration script should either do migration steps that are necessary, or nothing. It should not depend on the migration not having been carried out yet, for example. If you need bookkeeping to do this successfully, add some new columns to record if records have already been migrated or not.
 * Reads are a lot cheaper and faster than writes. A data migration script should try to only perform writes that are necessary (for example, rewriting every record with data that's already in there is both expensive, slow, and unnecessary).
 
-Here is an example migration script we used recently. Use it as inspiration:
+Here is an example migration script we used recently. This migrates data *in-place*, so it doesn't copy to a new table. Use it as inspiration:
 
 ```py
 # Goal of this migration script: turn the 'public' field of adventures from False/True into 0/1, so we can index on it
