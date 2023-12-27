@@ -171,11 +171,11 @@ At every point of this process, the code and database are in a consistent state 
 Here is an example migration script we used recently. Use it as inspiration:
 
 ```py
+# Goal of this migration script: turn the 'public' field of adventures from False/True into 0/1, so we can index on it
 from website.dynamo import ScanIterator
 from website.database import ADVENTURES
 
 def main():
-    # Turn the 'public' field of adventures from False/True into 0/1, so we can index on it
     scanned = 0
     migrated = 0
 
