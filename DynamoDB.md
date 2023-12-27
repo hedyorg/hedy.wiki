@@ -60,7 +60,9 @@ This table also uses a sort key in addition to a partition key:
 This table has a partition key on the column `id#level` and a sort key on the column `week`. You can see a number of interesting things on this table:
 
 - The primary key column is a combination of two other fields: the column is called `id#level`, and it consists of the values of the individual columns `id` and `level`, combined with a separator. We can only have a single partition key: to query on the values of 2 columns at the same time (using what would have been an `AND` in an SQL query), we combine the values of those 2 columns into 1 column, so that we can query on that one partition key. There is nothing magical about this column: the Python code that inserts rows into this table builds the value for the `id#level` column as it's inserting. In fact, DynamoDB doesn't care whether the actual `id` and `level` fields are even in each row; our code just puts them there because it's convenient to have the original values as well.
-- Values with the same partition key are sorted by the value of the sort key (`week`). Since the sort key values are `string`s, but represent numbers, we have to take care to pad them with `0` on the left (if we don't, `2022-9` would incorrectly sort after `2022-10`). 
+- Values with the same partition key are sorted by the value of the sort key (`week`). Since the sort key values are `string`s, but represent numbers, we have to take care to:
+  - Put the most significant component of the number first (if we use `<week>-<year>`, `23-2000` will incorrectly sort after `22-2023`).
+  - Pad the numbers with `0` on the left (if we don't pad, `2022-9` will incorrectly sort after `2022-10`). 
 - Field values don't have to be primitives. The `scores` column contain a set of numbers, representing all the scores that user has scored on all their quizzes during that week.
 
 Because we have a sort key, we now have the option to query this data in multiple ways:
