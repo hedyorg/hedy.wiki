@@ -162,3 +162,40 @@ A safe multi-step deployment that includes data migration looks like this:
 At every point of this process, the code and database are in a consistent state with each other, and you can proceed through these steps at any desired pace.
 
 (This process of safe multi-step deployments is not specific to DynamoDB: it applies any time you need to make a change to an external system and a change to your code, and they need to be deployed in lock-step. The same thing would happen if you were going to change the type of a column in an SQL database, for example.)
+
+## Writing a migration script
+
+* It's easiest if a data migration script is *idempotent*. That means we can run it as often as we want and it won't change the outcome. For every record, the migration script should either do migration steps that are necessary, or nothing. It should not depend on the migration not having been carried out yet, for example. If you need bookkeeping to do this successfully, add some new columns to record if records have already been migrated or not.
+* Reads are a lot cheaper and faster than writes. A data migration script should try to only perform writes that are necessary (for example, rewriting every record with data that's already in there is both expensive, slow, and unnecessary).
+
+Here is an example migration script we used recently. Use it as inspiration:
+
+```py
+from website.dynamo import ScanIterator
+from website.database import ADVENTURES
+
+def main():
+    # Turn the 'public' field of adventures from False/True into 0/1, so we can index on it
+    scanned = 0
+    migrated = 0
+
+    # Scan through the entire table
+    for record in ScanIterator(ADVENTURES):
+        scanned += 1
+
+        # Only migrate records that actually have 'public' set. If it's not set, it can't be the wrong type.
+        pub = record.get('public', None)
+
+        # Need to use `is` to literally compare to booleans (`==` doesn't work because `0 == False` and `1 == True`)
+        if pub is True or pub is False:
+            new_value = 1 if pub else 0
+            ADVENTURES.update({"id": record["id"]}, {"public": new_value})
+
+            # Keep a counter for information
+            migrated += 1
+
+    print(f'Migrated {migrated} out of {scanned} records')
+
+if __name__ == "__main__":
+    main()
+```
