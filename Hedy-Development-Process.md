@@ -375,7 +375,13 @@ If you see placeholders with underscores one the website instead of proper texts
 
 That means you will have to run `pybabel` once:
 
-`pybabel compile -f -d translations`
+```shell
+# Only if you're not in a virtualenv yet
+$ source .env/bin/activate
+
+# Then run this command
+(.env) $ doit run compile_babel
+```
 
 ## Adding new translation keys
 
@@ -385,19 +391,18 @@ When adding YAML translations please add these to the corresponding YAML file in
 Make sure that you conform to the already existing YAML structure.  As English is the fallback language, the translation should always be available in the English YAML file. Feel free to manually add the translation to as many languages as you know, but don't worry: otherwise these will be translated by other contributors through Weblate.
 
 When adding new Babel translations the implementation is a bit more complex, but don't worry! It should all work fine with the following steps:
+
 1. First we add the translation "placeholder" to either the front-end or back-end
     * When on the front-end (in a `.html` template) we do this like this: `{{ _('test') }}`
     * Notice that the `{{ }}` characters are Jinja2 template placeholders for variables
     * When on the back-end we do this like this: `gettext('test')`
-2. Next we run the following command to let Babel search for keys, it is important to locations and sort the output to minimize merge conflicts:
-    * `pybabel extract -F babel.cfg -o messages.pot . --no-location --sort-output`
-3. We now have to add the found keys to all translation files, with the following command:
-    * `pybabel update -i messages.pot -d translations -N --no-wrap`
+2. Next we run the following command to let Babel search for keys and update the `.po` files:
+    * `doit run extract`
 4. All keys will be automatically stored in the /translations folder
-5. Search for the .po files for the languages you know and find the empty `msgstr` for your added key(s)
+5. Search for the `.po` files for the languages you know (at least do English!) and find the empty `msgstr` for your added key(s)
 6. Add your translations there, the other translation will hopefully be quickly picked up by other translators
 7. If you want to test it locally, run:
-    * `pybabel compile -f -d translations`
+    * `doit run compile_babel`
 8. This action will also always be run on deployment to make sure the translations are up-to-date
 
 ## Solving common merge conflicts
@@ -458,13 +463,16 @@ bundle by running:
 # You only need to run 'npm ci' once to install the tools
 $ npm ci
 
-# Afterwards run this (requires Python virtual environment):
-(.env) $ build-tools/heroku/generate-typescript --watch
+# Compile all front-end files once
+(.env) $ doit run frontend
+
+# Continously watch all files and recompile if necessary
+(.env) $ doit watch frontend
 ```
 
-The `--watch` parameter makes the command keep looking for changes and automatically updating the files.
+The `watch` command makes the command keep looking for changes and automatically updating the files.
 It's a good idea to keep it running while you are working on the front-end code.
-If you just want to run the code once, simply remove this parameter.
+
 Make sure to reload your browser (and work in incognito mode) to see the changes.
 These files are also automatically generated on deploy, so don't worry if you forget to generate them.
 
@@ -487,7 +495,11 @@ You may need to regenerate the development CSS file if you want to do one of the
 Run the following command to regenerate the development CSS file:
 
 ```bash
-$ ./build-tools/heroku/tailwind/generate-development-css
+# Only regenerate the CSS files
+(.env) $ doit run tailwind
+
+# Regenerate any of the files necessary for the front-end (CSS, JavaScript, etc) 
+(.env) $ doit run frontend
 ```
 
 For all possible styling classes and more, take a look at their [website](https://tailwindcss.com).
