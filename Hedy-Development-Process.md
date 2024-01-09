@@ -76,7 +76,7 @@ If you want to run the website version locally, run:
 (.env) $ env BASE_URL=http://localhost:8080/ ADMIN_USER=admin python app.py
 ```
 
-Your local Hedy version should be available on address `http://localhost:8080/`. 
+Your local Hedy version should be available on address [http://localhost:8080/](http://localhost:8080/).
 
 ### Development database
 
