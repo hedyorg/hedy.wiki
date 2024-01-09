@@ -47,6 +47,7 @@ Visual Studio Code has seamless integration with WSL. Install it and add extensi
 For the rest you can follow the main path. 
 
 ### Preparing environment
+
 Then, here's how to get started once you have downloaded or cloned the code:
 
 ```bash
@@ -56,14 +57,28 @@ $ source .env/bin/activate
 ```
 
 If you want to run the website version locally, run:
+
 ```bash
-(.env) $ ADMIN_USER=admin python app.py
+(.env) $ doit run backend
+(.env) $ env BASE_URL=http://localhost:8080/ ADMIN_USER=admin python app.py
 ```
+
 Your local Hedy version should be available on address `http://0.0.0.0:8080/`. It appears that on some Windows machines this address does not work, make sure the server is still running and try visiting the website on `http://localhost:8080/`.
 
-Additionally, some pages are known to give a type error about string concatenation. This can be fixed by creating an environment variable for the "BASE_URL" and setting it to `http://localhost:8080/`.
+A local database can be installed by using `doit run devdb`:
 
-A local database can be installed by using `./feed_dev_database.sh`. This contains a number of local users and test data which you can use to test functionality. If you run this while the web server is running, you have to restart the web server / docker container, as the database is loaded into memory on startup. You can log in using e.g. `teacher1`, `student1`, `user`, `admin`. All these users have the password `123456`.
+```bash
+(.env) $ doit run devdb
+```
+
+This contains a number of local users and test data which you can use to test functionality. If you run this while the web server is running, you have to restart the web server / docker container, as the database is loaded into memory on startup. You can log in using e.g. `teacher1`, `student1`, `user`, `admin`. All these users have the password `123456`:
+
+| Username | Password |
+|----------|----------|
+| teacher1 | 123456   |
+| student1 | 123456   |
+| user     | 123456   |
+| admin    | 123456   | 
 
 To run the unit tests:
 
@@ -73,62 +88,50 @@ To run the unit tests:
 
 The `-n auto` is optional but uses all CPUs on your computer and speeds up testing considerably.
 
-To run the front-end tests, you need to install the NPM dependencies (which includes Cypress, the front-end test
-framework) first.
-You might need to install NPM (included with nodejs) first:
-```bash
-sudo apt install nodejs
-```
-```bash
-$ npm install
-```
+This runs tests for the Hedy language and some backend components. See below for information on how to run the front-end tests, that test parts of the website.
 
 # Environment variables
 
-* fix_for_weblate -> set this to override broken code snippets to English so Weblate can be merged. See [4544]( https://github.com/hedyorg/hedy/pull/4544)
+* `fix_for_weblate` -> set this to override broken code snippets to English so Weblate can be merged. See [4544]( https://github.com/hedyorg/hedy/pull/4544)
 
 # Running the front end tests
 
-We use [Cypress](https://docs.cypress.io/guides/overview/why-cypress) as our front end testing tool. To run the front-end tests you need to go to `/tests/` first:
+We use [Cypress](https://docs.cypress.io/guides/overview/why-cypress) as our front end testing tool. You must have [Node.js](https://nodejs.org/) installed. To run the tests:
 
 ```bash
-$ cd tests
-```
-To run all of the tests you can run this command:
+# Clean your local database and reset it with test users
+$ doit run devdb
 
-```bash
-$ npx cypress run
+# (Re-)build the backend and frontend components
+$ doit run deploy
+
+# Run all Cypress tests on the command-line
+$ npm run cypress
+
+# Selectively run some Cypress tests from a GUI
+$ npm run cypress-gui
 ```
-For the tests to be truly reproducible, you need to clean the database first and put our tests data there, for that you can need to run the `feed_dev_database.sh` script.
+
+When you run the GUI, you will see the Cypress Launchpad in which you should choose to open the End2End testing panel. Afterwards you are able to run all the tests configured in the test suite, as well as adding your own according to [the documentation of Cypress](https://docs.cypress.io/guides/end-to-end-testing/writing-your-first-end-to-end-test).
 
 You can also run a particular set of tests on the command line with the following command:
 
 ```bash
-npx cypress run --spec "[path to test(s)]"
+$ npx cypress run --spec "[path to test(s)]"
+
+# Example: run tests for the login page
+$ npx cypress run --spec "cypress/e2e/login_page/*"
 ```
-
-An example of running the tests for the login page would be:
-
-```bash
-npx cypress run --spec "cypress/e2e/login_page/*"
-```
-If you want to see the Cypress panel and see the tests visually, you can run this command in the `/tests` folder:
-
-```bash
-npx cypress open
-```
-
-You will see the Cypress Launchpad in which you should choose to open the End2End testing panel. Afterwards you are able to run all the tests configured in the test suite, as well as adding your own according to [the documentation of Cypress](https://docs.cypress.io/guides/end-to-end-testing/writing-your-first-end-to-end-test).
 
 Do note a few things:
-* Run `pybabel` before running the tests as they can also rely on exact labels
-* For the same reason, set your app to English
+
+* Set your app to English as some tests rely on exact (translated) label texts
 * ensure the `ADMIN_USER` environment variable is set to `admin` before starting the app. e.g.
     ``` bash
-    $ . ./.env/bin/activate
-    (.env)$ export ADMIN_USER=admin
-    (.env)$ python app.py
+    $ source .env/bin/activate
+    (.env)$ env ADMIN_USER=admin python app.py
     ```
+
 If you want to connect Cypress to the online dashboard, use:
 
 ```bash
