@@ -10,7 +10,7 @@ This will open up a VS Code instance in the browser and allow you to work on the
 
 Github Codespaces is only free for a certain amount of CPU-hours each month, so if you want to work on Hedy regularly, it might be better to run Hedy on your machine.
 
-## Run Hedy on your machine
+## Run Hedy on your machine using Docker
 
 If you want to run the website locally and would prefer to use Docker you can build a container with:
 
@@ -35,13 +35,15 @@ VS Code has a great Dev Containers extension that allows you to connect the IDE 
 
 After opening this repo in VS Code, they will ask whether you want to open this folder in a container. Do this and you will have a working environment in which you can develop Hedy.
 
-## Local installation
+## Local installation (without Docker)
 
 If you are going to contribute to the code of Hedy, you will probably want to run the code on your own computer. For this you need to:
+
 - install Python 3.9 or higher;
 - install Microsoft Visual C++ 14.0 or higher, which you can [download here](https://visualstudio.microsoft.com/visual-cpp-build-tools/)
 
 ### Windows machine
+
 If you're running on a Windows machine make use of WSL2 ([see here for installation](https://learn.microsoft.com/en-us/windows/wsl/install)). This way you'll be running under Linux like most other developers and won't have any trouble with dependencies of packages and provided scripts. The requirements mentioned above are included in the WSL default distribution (Ubuntu).
 Visual Studio Code has seamless integration with WSL. Install it and add extensions for GitHub, Python and YAML. At the left-bottom of your VSCode window, you'll find a green >< sign to connect to WSL. Select the distro you created for Hedy development in the WSL installation. Clone the hedy repository and open the project.
 For the rest you can follow the main path. 
@@ -59,19 +61,20 @@ $ source .env/bin/activate
 If you want to run the website version locally, run:
 
 ```bash
+# Run this once to reset the development database with some default users.
+(.env) $ doit run devdb
+
+# Prepare everything for the backend
 (.env) $ doit run backend
+
 (.env) $ env BASE_URL=http://localhost:8080/ ADMIN_USER=admin python app.py
 ```
 
-Your local Hedy version should be available on address `http://0.0.0.0:8080/`. It appears that on some Windows machines this address does not work, make sure the server is still running and try visiting the website on `http://localhost:8080/`.
+Your local Hedy version should be available on address `http://localhost:8080/`. 
 
-A local database can be installed by using `doit run devdb`:
+### Development database
 
-```bash
-(.env) $ doit run devdb
-```
-
-This contains a number of local users and test data which you can use to test functionality. If you run this while the web server is running, you have to restart the web server / docker container, as the database is loaded into memory on startup. You can log in using e.g. `teacher1`, `student1`, `user`, `admin`. All these users have the password `123456`:
+The development database contains some local users and test data which you can use to test functionality. If you run this while the web server is running, you have to restart the web server / docker container, as the database is loaded into memory on startup. You can log in using e.g. `teacher1`, `student1`, `user`, `admin`. All these users have the password `123456`:
 
 | Username | Password |
 |----------|----------|
@@ -79,6 +82,100 @@ This contains a number of local users and test data which you can use to test fu
 | student1 | 123456   |
 | user     | 123456   |
 | admin    | 123456   | 
+
+### Environment variables
+
+* `fix_for_weblate` -> set this to override broken code snippets to English so Weblate can be merged. See [4544]( https://github.com/hedyorg/hedy/pull/4544)
+
+# Working on Hedy
+
+## Working on the front-end: TypeScript/JavaScript code
+
+Part of the code base of Hedy is written in Python, which runs on the server.
+The parts that run in the browser are written in TypeScript, and are compiled to
+JavaScript.
+
+So that most people won't have to install special tools, the generated
+JavaScript code is checked in. However, if you are working on the browser code,
+you need to edit the TypeScript source files and regenerate the JavaScript
+bundle by running:
+
+```bash
+# You only need to run 'npm ci' once to install the tools
+$ npm ci
+
+# Compile all front-end files once
+(.env) $ doit run frontend
+
+# Continously watch all files and recompile if necessary
+(.env) $ doit watch frontend
+```
+
+The `watch` command makes the command keep looking for changes and automatically updating the files.
+It's a good idea to keep it running while you are working on the front-end code.
+
+Make sure to reload your browser (and work in incognito mode) to see the changes.
+These files are also automatically generated on deploy, so don't worry if you forget to generate them.
+
+## Working on the front-end: Tailwind styles
+
+All the styling in our front-end HTML templates is done using the [Tailwind
+library](https://tailwindcss.com/docs/installation).  This library has generated
+classes for styling which we can apply to HTML elements.
+
+You normally do not need to think about this. During development, a multi-megabyte
+CSS file will be served that contains most classes. During deployment, a minimized CSS
+file is automatically produced.
+
+You may need to regenerate the development CSS file if you want to do one of the following things:
+
+* Use a *conditional* Tailwind class (for example, a class that starts with `hover:`).
+  Write the class in the HTML, then regenerate the CSS.
+* Add custom classes to `styles.css`.
+
+Run the following command to regenerate the development CSS file:
+
+```bash
+# Only regenerate the CSS files
+(.env) $ doit run tailwind
+
+# Regenerate any of the files necessary for the front-end (CSS, JavaScript, etc) 
+(.env) $ doit run frontend
+```
+
+For all possible styling classes and more, take a look at their [website](https://tailwindcss.com).
+
+If you want to combine different Tailwind classes into one class or one element,
+we can do this in the `/build-tool/heroku/tailwind/styles.css` file.  By using
+the `@apply` attribute we can assign classes to other styling. For example, we
+styled the `<h1>` element with multiple Tailwind classes like this:
+
+```css
+h1 {
+  @apply font-extralight text-4xl;
+}
+```
+
+If you want to use styling without running a Tailwind build and without using
+Tailwind classes, add it to `static/css/additional.css` file. But please, try to
+use the Tailwind classes as much as possible as these are optimized and keep our
+code base consistent and readable.
+
+Also, please refrain from using inline CSS styling, as this makes the templates
+hard to read, maintain and alter.
+
+## Testing Admin facing features locally
+
+For some things like making classes you need a teacher's account which you might want to test locally.
+For that you can use the account `teacher1` which is stored in the local database.
+
+If you want to try Admin features locally (for example, marking accounts as teacher or updating tags) you have to run Hedy with the environment variable `ADMIN_USER` set to your username, e.g. `ADMIN_USER=teacher1`. It works a bit differently in each IDE, this is what it looks like for PyCharm:
+
+![image](https://user-images.githubusercontent.com/1003685/152981667-0ab1f273-c668-429d-8ac4-9dd554f9bab3.png)
+
+# Running tests
+
+## Running the unit tests
 
 To run the unit tests:
 
@@ -90,11 +187,7 @@ The `-n auto` is optional but uses all CPUs on your computer and speeds up testi
 
 This runs tests for the Hedy language and some backend components. See below for information on how to run the front-end tests, that test parts of the website.
 
-# Environment variables
-
-* `fix_for_weblate` -> set this to override broken code snippets to English so Weblate can be merged. See [4544]( https://github.com/hedyorg/hedy/pull/4544)
-
-# Running the front end tests
+## Running the front-end tests
 
 We use [Cypress](https://docs.cypress.io/guides/overview/why-cypress) as our front end testing tool. You must have [Node.js](https://nodejs.org/) installed. To run the tests:
 
@@ -125,8 +218,9 @@ $ npx cypress run --spec "cypress/e2e/login_page/*"
 
 Do note a few things:
 
-* Set your app to English as some tests rely on exact (translated) label texts
-* ensure the `ADMIN_USER` environment variable is set to `admin` before starting the app. e.g.
+- Set your app to English as some tests rely on exact (translated) label texts
+- Ensure the `ADMIN_USER` environment variable is set to `admin` before starting the app. e.g.
+
     ``` bash
     $ source .env/bin/activate
     (.env)$ env ADMIN_USER=admin python app.py
@@ -150,7 +244,7 @@ The script will only do its job if all the tests pass successfully! So take that
 
 # Documentation of Routes
 
-### Auth
+## Auth
 
 - `POST /auth/login`
     - This route creates a new session for an existing user.
@@ -212,7 +306,7 @@ The script will only do its job if all the tests pass successfully! So take that
     - If the `username`/`token` combination is not correct, the route returns 403.
     - If successful, the route returns 200 and sends an email to notify the user that their password has been changed.
 
-### Profile
+## Profile
 
 - `GET /profile`
     - This route allows the user to retrieve their profile.
@@ -240,7 +334,7 @@ The script will only do its job if all the tests pass successfully! So take that
     - This route allows the admin user to mark an user as teacher, which allows them to access a program from someone else by link.
     - The body of the request should be of the shape `{username: STRING, is_teacher: BOOLEAN}`.
 
-### Programs
+## Programs
 
 - `GET /programs/delete/ID`
     - This route requires a session, otherwise it returns 403.
@@ -250,7 +344,7 @@ The script will only do its job if all the tests pass successfully! So take that
     - This route requires a session, otherwise it returns 403.
     - Body must be of the shape `{level: INT, name: STRING, code: STRING}`.
 
-### Classes
+## Classes
 
 - `GET /classes`
    - This route requires a session of an user that is marked as teacher, otherwise it returns 403.
@@ -287,24 +381,16 @@ The script will only do its job if all the tests pass successfully! So take that
 - `GET /hedy/l/LINK_ID`
    - If there's a class with a LINK_ID, this route will redirect you with a 302 to the full URL for prejoining a class.
 
-## DynamoDB
 
-Hedy uses DynamoDB. If this you're not used to this database, [read this page first](https://github.com/hedyorg/hedy/wiki/DynamoDB).
+# Database
 
-### Important note
-If you create a new table or add new fields to an existing table, please make sure that you think about the type of data you're storing. Consider the following questions:
-1. What is the usage of the newly added fields?
-2. Would these fields ever be used as indexes of the new/existing table?
-3. What is the best data type that these fields should have?
+Hedy uses DynamoDB. If this you're not used to this database, [read this page first](https://github.com/hedyorg/hedy/wiki/DynamoDB). This 
+page explains the basics of DynamoDB and what you need to keep in mind when adding tables/indexes.
 
-The previous questions should help with better planning and possibly mitigating migration issues. For instance, if you add a new field that is called `is_public` to a table called `adventures`, and after considering the previous questions, you would have to choose the data type to be either a string or an integer, and **not** a boolean. 
+## Tables
 
-### Supported index types by DynamoDB
-- Binary: not boolean but actual binary data!
-- String: normal strings; e.g., `id` or `username`
-- Number: an integer; e.g., 1 or 0 to simulate a boolean index.
+Current tables are:
 
-### Tables
 ```
 table users:
     username:             STRING (main index)
@@ -346,26 +432,7 @@ table classes:
     students: [STRING, ...]
 ```
 
-## Test environment
-
-If the `PROXY_TO_TEST_HOST` environment is set, some requests will be sent to the specified test environment (specified
-by host prefix). These
-requests are *reverse proxied* to the test environment, which means that the main environment fetches the data from the
-test environment and then gives the result back to the client.
-
-`PROXY_TO_TEST_HOST` should look like `https://host.com` (no trailing `/`).
-
-The main environment passes the `session_id` to the test environment so that the test environment can use that session_id for logging. The session variables set by the test environment are read by the main environment by parsing the cookie header returned by the test environment. Other session variables set by the main environment will be available to the test environment since they will be also present in the session cookie sent by the main environment to the test environment.
-
-All the auth routes are *never* reverse proxied, to keep all the cookie setting within the scope of the main environment. The test environment, however, needs access to the same tables as the main environment to make sure that the cookies forwarded by the main environment are indeed valid. In other words, the test environment must be able to read and validate cookies. To do this, the test environment should have the same value for the environment variable `AWS_DYNAMODB_TABLE_PREFIX` as that of the main environment.
-
-Whenever enabling a test, please make sure of the following:
-1. All the code deployed in the production environment is also merged and deployed to the test environment.
-2. The `AWS_DYNAMODB_TABLE_PREFIX` configuration variable is the same for both the production and the test environment.
-
-
-
-## Working with translations
+# Working with translations
 
 For our multilingual web structure we use a combination of YAML files and Babel to deliver language-dependent content.
 The content you see in the tabs, mail-templates, achievements, puzzles and quizzes are all stored using YAML files.
@@ -408,37 +475,10 @@ When adding new Babel translations the implementation is a bit more complex, but
     * `doit run compile_babel`
 8. This action will also always be run on deployment to make sure the translations are up-to-date
 
-## Solving common merge conflicts
-When working on an issue in a branch it might happen that the main branch is updated before your contribution is finished.
-If you create a Pull Request it is possible that GitHub returns _merge conflicts_:
-you've worked on the same code as the updated part of main and GitHub in uncertain on which code to keep when merging.
-Always make sure that there are no merge conflicts when setting your PR to _Ready for Review_.
-In this section we describe the most common merge conflicts and how to solve them:
-
-- Conflict with `generated.css`
-- Conflict with some (or all of the) `.po files`
-- Conflicts with 'appbundle.js' and `appbundle.js.map`
-
-#### Conflict with `generated.css`
-When having a merge conflict with the `generated.css` file this is probably the result of you working on CSS code and updating files with the Tailwind script.
-While working on this the file is updated on the `main` branch as well. In this case you can simply accept your own branch when a conflict occurs.
-If your PR still needs a review, make sure to run the Tailwind script again after the conflicts are solved.
-Don't worry if you make a mistake here, the files are always generated again on deploy so they are always up-to-date on the live server.
-
-#### Conflict with some (or all of the) `.po files`
-When having a merge conflict with (some of) the `.po` files this is probably the result of you working with the Babel translations.
-When adding a new translatable string all `.po` files are updated and the `_Last revision_` header of each file is updated as well.
-As Weblate automatically updates these files as well it might happen that another branch already merge into main triggered Weblate, resulting in merge conflicts in your branch.
-These headers don't have influence on the functionality, but it is good practice to keep the main branch header when solving these conflicts.
-The `.po` files are **not** generated on deploy, so we must be careful to correctly merge these.
-
-#### Conflict with `appbundle.js` and `appbundle.js.map`
-When having a merge conflict with the `appbundle` files this is probably the result of you working on TypeScript code and updating the files.
-While working on this the file is updated on the `main` branch as well. In this case you can simply accept your own branch when a conflict occurs.
-If your PR still needs a review, make sure to run the TypeScript script again after the conflicts are solved.
-Don't worry if you make a mistake here, the files are always generated again on deploy so they are always up-to-date on the live server.
+# Pull Requests
 
 ## Python code styling
+
 As this project is growing and multiple people are working on it, we want to move to a more uniformly styled code base. We choose to stick to PEP8 guidelines, with the exception of a max line length of 120 characters instead of 79. To ensure your code adheres to these guidelines, you can install the pre-commit configuration to automatically check modified code when you make a commit. Installing this pre-commit hook has to be done manually (for security reasons) and can be done using the following commands. The pre-commit hook is available for installation once you run `requirements.txt`:
 
 ```bash
@@ -452,94 +492,43 @@ If you want, you can bypass the pre-commit check by adding a no-verify flag:
 
 When you push code to the repository or make a pull request, a Github Actions workflow will also automatically check your code. At the moment failing this check does not prevent from merging, as there is still some work to do to make the entire codebase compliant. However, it is appreciated if your modifications of new code follow PEP8 styling guidelines. Keep the Boy Scout Rule in mind: always leave the code better than you found it!
 
-## Working on the web front-end in TypeScript/JavaScript
-Part of the code base of Hedy is written in Python, which runs on the server.
-The parts that run in the browser are written in TypeScript, and are compiled to
-JavaScript.
+## Solving common merge conflicts
 
-So that most people won't have to install special tools, the generated
-JavaScript code is checked in. However, if you are working on the browser code,
-you need to edit the TypeScript source files and regenerate the JavaScript
-bundle by running:
+When working on an issue in a branch it might happen that the main branch is updated before your contribution is finished.
+If you create a Pull Request it is possible that GitHub returns _merge conflicts_:
+you've worked on the same code as the updated part of main and GitHub in uncertain on which code to keep when merging.
+Always make sure that there are no merge conflicts when setting your PR to _Ready for Review_.
+In this section we describe the most common merge conflicts and how to solve them:
 
-```
-# You only need to run 'npm ci' once to install the tools
-$ npm ci
+- Conflict with `generated.css`
+- Conflict with some (or all of the) `.po files`
+- Conflicts with 'appbundle.js' and `appbundle.js.map`
 
-# Compile all front-end files once
-(.env) $ doit run frontend
+### Conflict with `generated.css`
 
-# Continously watch all files and recompile if necessary
-(.env) $ doit watch frontend
-```
+When having a merge conflict with the `generated.css` file this is probably the result of you working on CSS code and updating files with the Tailwind script.
+While working on this the file is updated on the `main` branch as well. In this case you can simply accept your own branch when a conflict occurs.
+If your PR still needs a review, make sure to run the Tailwind script again after the conflicts are solved.
+Don't worry if you make a mistake here, the files are always generated again on deploy so they are always up-to-date on the live server.
 
-The `watch` command makes the command keep looking for changes and automatically updating the files.
-It's a good idea to keep it running while you are working on the front-end code.
+### Conflict with some (or all of the) `.po files`
 
-Make sure to reload your browser (and work in incognito mode) to see the changes.
-These files are also automatically generated on deploy, so don't worry if you forget to generate them.
+When having a merge conflict with (some of) the `.po` files this is probably the result of you working with the Babel translations.
+When adding a new translatable string all `.po` files are updated and the `_Last revision_` header of each file is updated as well.
+As Weblate automatically updates these files as well it might happen that another branch already merge into main triggered Weblate, resulting in merge conflicts in your branch.
+These headers don't have influence on the functionality, but it is good practice to keep the main branch header when solving these conflicts.
+The `.po` files are **not** generated on deploy, so we must be careful to correctly merge these.
 
-## Working on the web front-end in Tailwind
+### Conflict with `appbundle.js` and `appbundle.js.map`
 
-All the styling in our front-end HTML templates is done using the [Tailwind
-library](https://tailwindcss.com/docs/installation).  This library has generated
-classes for styling which we can apply to HTML elements.
-
-You normally do not need to think about this. During development, a multi-megabyte
-CSS file will be served that contains most classes. During deployment, a minimized CSS
-file is automatically produced.
-
-You may need to regenerate the development CSS file if you want to do one of the following things:
-
-* Use a *conditional* Tailwind class (for example, a class that starts with `hover:`).
-  Write the class in the HTML, then regenerate the CSS.
-* Add custom classes to `styles.css`.
-
-Run the following command to regenerate the development CSS file:
-
-```bash
-# Only regenerate the CSS files
-(.env) $ doit run tailwind
-
-# Regenerate any of the files necessary for the front-end (CSS, JavaScript, etc) 
-(.env) $ doit run frontend
-```
-
-For all possible styling classes and more, take a look at their [website](https://tailwindcss.com).
-
-If you want to combine different Tailwind classes into one class or one element,
-we can do this in the `/build-tool/heroku/tailwind/styles.css` file.  By using
-the `@apply` attribute we can assign classes to other styling. For example, we
-styled the `<h1>` element with multiple Tailwind classes like this:
-
-```css
-h1 {
-  @apply font-extralight text-4xl;
-}
-```
-
-If you want to use styling without running a Tailwind build and without using
-Tailwind classes, add it to `static/css/additional.css` file. But please, try to
-use the Tailwind classes as much as possible as these are optimized and keep our
-code base consistent and readable.
-
-Also, please refrain from using inline CSS styling, as this makes the templates
-hard to read, maintain and alter.
-
-## Testing Admin facing features locally
-
-For some things like making classes you need a teacher's account which you might want to test locally.
-For that you can use the account `teacher1` which is stored in the local database.
-
-If you want to try Admin features locally (for example, marking accounts as teacher or updating tags) you have to run Hedy with the environment variable `ADMIN_USER` set to your username, e.g. `ADMIN_USER=teacher1`. It works a bit differently in each IDE, this is what it looks like for PyCharm:
-
-![image](https://user-images.githubusercontent.com/1003685/152981667-0ab1f273-c668-429d-8ac4-9dd554f9bab3.png)
-
+When having a merge conflict with the `appbundle` files this is probably the result of you working on TypeScript code and updating the files.
+While working on this the file is updated on the `main` branch as well. In this case you can simply accept your own branch when a conflict occurs.
+If your PR still needs a review, make sure to run the TypeScript script again after the conflicts are solved.
+Don't worry if you make a mistake here, the files are always generated again on deploy so they are always up-to-date on the live server.
 
 # How to access query logs?
 
-
-### Prerequisites
+## Prerequisites
 
 Ask someone in the team for the credentials of the `hedy-logs-viewer` IAM user. Add the following to the
 `~/.aws/credentials` file:
@@ -555,7 +544,7 @@ Install RecordStream (`recs`) using one of the methods described [here](https://
 
 Install the [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/install-cliv1.html).
 
-### Usage
+## Usage
 
 Run:
 
@@ -570,8 +559,7 @@ NOTE: Time stamps will be in UTC.
 
 The `view-logs` tool will give you a RecordStream command line to paste into shell.
 
-
-### Directly pulling S3
+## Directly pulling S3
 
 We store programs for logging purposes on s3. If you want to access the logs, you can use this command (if you have AWS access, mainly this is a note to self for Felienne!):
 
@@ -651,14 +639,29 @@ To turn off development mode
 NO_DEBUG_MODE
 ```
 
+## Test environment
+
+If the `PROXY_TO_TEST_HOST` environment is set, some requests will be sent to the specified test environment (specified
+by host prefix). These
+requests are *reverse proxied* to the test environment, which means that the main environment fetches the data from the
+test environment and then gives the result back to the client.
+
+`PROXY_TO_TEST_HOST` should look like `https://host.com` (no trailing `/`).
+
+The main environment passes the `session_id` to the test environment so that the test environment can use that session_id for logging. The session variables set by the test environment are read by the main environment by parsing the cookie header returned by the test environment. Other session variables set by the main environment will be available to the test environment since they will be also present in the session cookie sent by the main environment to the test environment.
+
+All the auth routes are *never* reverse proxied, to keep all the cookie setting within the scope of the main environment. The test environment, however, needs access to the same tables as the main environment to make sure that the cookies forwarded by the main environment are indeed valid. In other words, the test environment must be able to read and validate cookies. To do this, the test environment should have the same value for the environment variable `AWS_DYNAMODB_TABLE_PREFIX` as that of the main environment.
+
+Whenever enabling a test, please make sure of the following:
+1. All the code deployed in the production environment is also merged and deployed to the test environment.
+2. The `AWS_DYNAMODB_TABLE_PREFIX` configuration variable is the same for both the production and the test environment.
+
 ## Heroku Metadata
 
-This app depends on some environment variables that require Heroku dyno metadata.
+This app depends on some environment variables that require Heroku dyno metadata. 
 
-Enable using the Heroku CLI:
+Only when deploying Hedy to a new Heroku environment, enable those variables (once) using the Heroku CLI:
 
 ```
 $ heroku labs:enable runtime-dyno-metadata -a <app name>
 ```
-
-
