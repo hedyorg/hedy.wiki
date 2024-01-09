@@ -29,7 +29,7 @@ After that, you can access bash inside the container with:
 docker exec -it hedy bash
 ```
 
-## With Docker, VSCode and its Remote Container Extension
+### With Docker, VSCode and its Remote Container Extension
 
 VS Code has a great Dev Containers extension that allows you to connect the IDE to a development (docker) container. More info can be found on https://code.visualstudio.com/docs/devcontainers/containers
 
