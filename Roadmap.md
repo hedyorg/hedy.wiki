@@ -1,5 +1,7 @@
 There are a lot of issues and discussions open, and it can be hard to figure out what to work on. This page helps you to understand both where we want to go, and how you can help us get there!
 
+Looking for a small start? [Good first issues](https://github.com/hedyorg/hedy/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) and [Approved issues](https://github.com/hedyorg/hedy/issues?q=is%3Aopen+is%3Aissue+label%3Aapproved) are a great start! This page describes larger projects and ideas.
+
 # Vision
 
 ## Hedy is for teaching
@@ -13,18 +15,15 @@ In our 2023 yearly plan meeting, we have decided to put our main focus on Teache
 
 Issues and PRs related to this direction are gathered on the [Teacher project board](https://github.com/orgs/hedyorg/projects/1/views/2)
 
+## Content management
+
+All content that you see now on the platform, in the default setting, is content created by our team, but we are working on a new sussystem to make community created content better organized and searchable. Related issues and PR are located on the [Content management project board](https://github.com/orgs/hedyorg/projects/1/views/18).
+
 ## Localization
 
 Localization is one of the core features of Hedy, and there is a lot that we do quite well: We have internationalized keywords and variables and some numeric systems. However, there are a lot of things we can still improve, and we always love people to pick up internationalization features!
 
 Issues and PRs related to this subproject are gathered on the [Localization project board](https://github.com/orgs/hedyorg/projects/1/views/3)
-
-## Teacher happiness
-
-
-## Content management
-
-In a new subproject, we are working to make our community generated content better organized and searchable. Related are [these issues](https://github.com/hedyorg/hedy/labels/content-management).
 
 ## Help contributors
 
