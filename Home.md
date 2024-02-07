@@ -39,9 +39,13 @@ If you are a programmer, you will probably want to start programming, or maybe e
 
 A great first step is to watch an overview of Hedy and its history as [presented on Strangeloop in 2022](https://www.youtube.com/watch?v=fmF7HpU_-9k). 
 
+## Hedy Roadmap
+
+Curious where we see the project going in the near future? Take a look at the [road map](https://github.com/hedyorg/hedy/wiki/Roadmap)!
+
 ## Getting started on your first contribution
 
-Before you submit a pull request, understand that anything you submit will cost energy from the contributors. So you might think you are helpful with a tiny change fixing a tiny typo, or with cleanup of the whole code base, but someone will have to read it, evaluate it and merge it. So we ask you to first make changes that are actually needed. It is therefore the best step to to explore these two categories of issues:
+Before you submit a pull request, understand that anything you submit will cost energy from the contributors. So you might think you are helpful with a tiny change fixing a tiny typo, or with cleanup of the whole code base, but someone will have to read it, evaluate it and merge it. So we ask you to first make changes that are actually needed. It is therefore the best step to first explore these two categories of issues:
 * [Good first issues](https://github.com/hedyorg/hedy/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are issues that we think are doable for people new to the project.
 * [Approved](https://github.com/hedyorg/hedy/issues?q=is%3Aopen+is%3Aissue+label%3Aapproved) are issues we have decided we want to move forward.
 
