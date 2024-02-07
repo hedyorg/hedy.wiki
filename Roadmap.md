@@ -13,10 +13,9 @@ In our 2023 yearly plan meeting, we have decided to put our main focus on Teache
 
 Issues and PRs related to this direction are gathered on the [Teacher project board](https://github.com/orgs/hedyorg/projects/1/views/2)
 
-
 ## Localization
 
-There is a lot we are already doing quite well, better than some other languages. We have internationalized keywords and variables and some numeric systems. However, there are a lot of things we can still improve. Most notable, we are now working on a big overhaul to replace our editor Ace with CodeMirror, since Ace has some fundamental flaws making it impossible to properly edit Arabic text. 
+Localization is one of the core features of Hedy, and there is a lot that we do quite well: We have internationalized keywords and variables and some numeric systems. However, there are a lot of things we can still improve, and we always love people to pick up internationalization features!
 
 Issues and PRs related to this subproject are gathered on the [Localization project board](https://github.com/orgs/hedyorg/projects/1/views/3)
 
