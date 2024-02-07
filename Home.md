@@ -39,17 +39,19 @@ If you are a programmer, you will probably want to start programming, or maybe e
 
 A great first step is to watch an overview of Hedy and its history as [presented on Strangeloop in 2022](https://www.youtube.com/watch?v=fmF7HpU_-9k). 
 
-## Hedy Roadmap
+## Deciding what to work on
 
-Curious where we see the project going in the near future? Take a look at the [road map](https://github.com/hedyorg/hedy/wiki/Roadmap)!
+Now that you have a sense of what Hedy is, the next step is to decide what you are excited about to work on! 
 
-## Getting started on your first contribution
-
-Before you submit a pull request, understand that anything you submit will cost energy from the contributors. So you might think you are helpful with a tiny change fixing a tiny typo, or with cleanup of the whole code base, but someone will have to read it, evaluate it and merge it. So we ask you to first make changes that are actually needed. It is therefore the best step to first explore these two categories of issues:
+If you are looking for something small, explore these two categories of issues:
 * [Good first issues](https://github.com/hedyorg/hedy/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are issues that we think are doable for people new to the project.
 * [Approved](https://github.com/hedyorg/hedy/issues?q=is%3Aopen+is%3Aissue+label%3Aapproved) are issues we have decided we want to move forward.
 
-For any issue in these two categories, we'd be happy to get pull requests, and we are happy to help to get you started on working! 
+Do you want to pick up something bigger? Take a look at the [road map](https://github.com/hedyorg/hedy/wiki/Roadmap)!
+
+## Getting started on your first contribution
+
+Before you submit a pull request, understand that anything you submit will cost energy from the contributors. So you might think you are helpful with a tiny change fixing a tiny typo, or with cleanup of the whole code base, but someone will have to read it, evaluate it and merge it. So we ask you to first make changes that are actually needed, approved and good first issue. For any issue in these two categories, we'd be happy to get pull requests, and we are happy to help to get you started on working! 
 
 If you want to work on an open issue without these labels, reach out to us on [Discord](https://discord.gg/8yY7dEme9r) first, to prevent disappointment if we close unwanted pull requests.
 
