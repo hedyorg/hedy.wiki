@@ -1,4 +1,10 @@
-There are a lot of issues on this repo, and not all of them are of the same importance to us. In this page we will try to organize the issues a bit into larger topics we care about and aim to pick up.
+There are a lot of issues and discussions open, and it can be hard to figure out what to work on. This page helps you to understand both where we want to go, and how you can help us get there!
+
+## Hedy is for teaching
+We find that it needs regular repeating that Hedy is a platform for teachers to teach programming with. This is really different from a system in which individual kids learn programming alone or with the help of a parent or one coach in a club. At this point in time, we think that the learner facing features (like content, error messages, debugging features) are well developed. While they can certainly always be improved, as code team, we try to not spend too much time there. Biut of course, newcomers can always [pick up approved language issues](https://github.com/hedyorg/hedy/issues?q=is%3Aopen+is%3Aissue+label%3Alanguage+label%3Aapproved)
+
+
+
 
 ## Localization
 
