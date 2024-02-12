@@ -10,7 +10,10 @@ This will open up a VS Code instance in the browser and allow you to work on the
 
 Github Codespaces is only free for a certain amount of CPU-hours each month, so if you want to work on Hedy regularly, it might be better to run Hedy on your machine.
 
-## Run Hedy on your machine using Docker
+## Run Hedy on your machine using Docker and develop using VS Code
+
+> [!IMPORTANT]
+> If you checkout and edit Hedy code on your host machine (for example, Windows) while running it under Linux inside a Docker container, you will have to use VSCode if you want debugging support and be aware of git configuration details like line endings. Not many people on the development team choose this setup. If you pick this, you will be mostly on your own trying to get it to work, so only choose this if you are comfortable with the components already.
 
 If you want to run the website locally and would prefer to use Docker you can build a container with:
 
@@ -29,29 +32,28 @@ After that, you can access bash inside the container with:
 docker exec -it hedy bash
 ```
 
-### With Docker, VSCode and its Remote Container Extension
-
 VS Code has a great Dev Containers extension that allows you to connect the IDE to a development (docker) container. More info can be found on https://code.visualstudio.com/docs/devcontainers/containers
 
 After opening this repo in VS Code, they will ask whether you want to open this folder in a container. Do this and you will have a working environment in which you can develop Hedy.
 
 ## Local installation (without Docker)
 
-If you are going to contribute to the code of Hedy, you will probably want to run the code on your own computer. For this you need to:
+To run Hedy on your own computer, you need to have the following bits of software installed:
 
-- install Python 3.9 or higher;
-- (Optional) install [Node.js](https://nodejs.org/), if you plan to work on the front-end
+- Python 3.9 or higher;
+- (Optional) [Node.js](https://nodejs.org/), if you plan to work on the front-end
 
 ### Windows machine
 
 On a Windows machine, you have two options:
 
-- Install all dependencies natively on Windows (Python, Nodejs, and [Microsoft Visual C++ 14.0 or higher](https://visualstudio.microsoft.com/visual-cpp-build-tools/)).
-- Run a Linux machine on Windows using [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install). 
-
-Most of the developers of this project are using Mac or Linux, and the scripts on this page are usually written in `bash` which is installed by default on those Operating Systems but not on Windows. If you are using WSL's default Ubuntu distribution, you can use most of the instructions on this page directly. Otherwise, you will have to modify them a little to match the syntax and install locations that Windows expects.
-
-Visual Studio Code has seamless integration with WSL. Install it and add extensions for GitHub, Python and YAML. At the left-bottom of your VSCode window, you'll find a green >< sign to connect to WSL. Select the distro you created for Hedy development in the WSL installation. Clone the hedy repository and open the project.
+- Install all dependencies and edit natively on Windows. This allows you to use any IDE.
+  - [Python](https://www.python.org/downloads/windows/) (use the distribution from the [python.org](https://python.org/) website, *not* from the Microsoft Application Store)
+  - [Node.js](https://nodejs.org/en) 
+  - `bash` must be available on your machine (this usually comes installed with Git for Windows. To check, press `Win+R`, run `cmd`, then run `bash`).
+  - You might need to install local build tools from [Microsoft Visual C++ 14.0 or higher](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
+- Run a Linux machine on Windows using [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install). The same caveats as the Docker solution apply: you must pay attention to line endings in your git configuration and you must use VS Code if you want debugging support.
+  - Visual Studio Code has seamless integration with WSL. Install it and add extensions for GitHub, Python and YAML. At the left-bottom of your VSCode window, you'll find a green >< sign to connect to WSL. Select the distro you created for Hedy development in the WSL installation. Clone the hedy repository and open the project.
 For the rest you can follow the main path. 
 
 ### Preparing environment
