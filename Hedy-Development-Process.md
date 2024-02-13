@@ -654,3 +654,21 @@ Only when deploying Hedy to a new Heroku environment, enable those variables (on
 ```
 $ heroku labs:enable runtime-dyno-metadata -a <app name>
 ```
+
+# Updating Python versions
+
+To update to Python 3.12, follow the following steps:
+
+- If you are using PyCharm, uninstall PyCharm and install the latest one (2023.3).
+- Install the new Python version. 
+  - On Mac: use Homebrew
+  - On Windows: download the correct Python version from [python.org](https://python.org).
+  - On Linux: use your distribution's package manager.
+- Open a terminal window where the virtualenv is NOT active (the prompt does not start with `(venv)`) and do the following:
+  - Remove the virtualenv directory (`venv`, `.venv`, `.env`, whatever you decided to call it)
+  - Using the Python version you just installed, create a new virtual env.
+     - First run `python3 --version` to make sure you have the right version. If this gives the wrong version, you may need to use the full path to the python interpreter, or use a command like `python3.12`.
+     - `python3.12 -m venv .venv` -- the past part is the venv name, it can be `.venv` or `venv` or `.env` or anything you fancy. If you are using PyCharm, use the same name you were using before.
+- You can now restart your IDE, have it pick up the new virtualenv and have it install the dependencies in there. If you want to install dependencies by hand, do it like this:
+   - `source .venv/bin/activate`
+   - `pip install -r requirements.txt`
