@@ -466,6 +466,20 @@ When adding new Babel translations the implementation is a bit more complex, but
 
 If you are new to GitHub or new to working with repositories that are not your own, do note you cannot push to the Hedy repository. You will have to create your own fork, push there and then create a PR. See [these GitHub docs](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork) for details.
 
+## Pull Request Review process
+
+### For creators
+
+If you created a pull request and no one has looked at it after a few days, let us know in #programmers-general on Discord and we will try to find a reviewer. 
+
+### For reviewers
+
+If you have looked at a PR, please: 
+
+* Add the Under review label so we know it is under review, even if you have not done a formal review in GitHub.
+* Assign yourself so we know who is reviewing
+* Once you have done an initial review and requested changes, please keep an eye on the PR and see it through. 
+
 ## Python code styling
 
 As this project is growing and multiple people are working on it, we want to move to a more uniformly styled code base. We choose to stick to PEP8 guidelines, with the exception of a max line length of 120 characters instead of 79. To ensure your code adheres to these guidelines, you can install the pre-commit configuration to automatically check modified code when you make a commit. Installing this pre-commit hook has to be done manually (for security reasons) and can be done using the following commands. The pre-commit hook is available for installation once you run `requirements.txt`:
