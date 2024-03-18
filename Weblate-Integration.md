@@ -21,7 +21,7 @@ The translatable files are the `.pot` and `.po` files, and `.yaml` files in `con
 
 In order to minimize merge conflicts, we don't let Weblate automatically create commits all the time. Instead, we have a [GitHub Actions Job](https://github.com/hedyorg/hedy/blob/main/.github/workflows/update-weblate.yml) that runs every morning, early hours UTC, to do the following:
 
-- **Pull the latest changes from upstream**. This brings in reflowed YAML files or new translations.
+- **Pull the latest changes from upstream**. Pulling brings in reflowed YAML files or new translations; Weblate scans the updated files to add them to its database. Weblate pulls continuously throughout the day as the Hedy repo is updated, but we also do a final Pull here just to be Extra Safe.
 - Only then **create commits with new translations**. This is unlikely to lead to conflicts, as Weblate just pulled the latest code from the Hedy repo.
 - **Push and create a PR**. This creates a PR on the Hedy repository with the freshly committed changes.
 - **Automatically approve that PR**. A GitHub Action runs to automatically approve Weblate PRs. The normal PR validation checks run, and the PR is merged as soon as they pass.
