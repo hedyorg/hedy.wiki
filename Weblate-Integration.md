@@ -27,3 +27,5 @@ In order to minimize merge conflicts, we don't let Weblate automatically create 
 - **Automatically approve that PR**. A GitHub Action runs to automatically approve Weblate PRs. The normal PR validation checks run, and the PR is merged as soon as they pass.
 
 This controlled pull workflow automatic approval workflow keeps the window in which conflicts could arise very small: we would get conflicts only if some PR gets merged that touches the translation files in the ~1 hour between the pull and the merge every morning around 06:00-07:00 UTC.
+
+The workflow can also be run on-demand if necessary.
