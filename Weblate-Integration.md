@@ -17,6 +17,19 @@ The translatable files are the `.pot` and `.po` files, and `.yaml` files in `con
   - In Weblate, should be set to "no wrapping" and "indent: 4" (even though Weblate still sometimes wraps them for unclear reasons)
   - Our validation scripts check that the YAML files match schema files that exist, we have a reflowing script that fixes the indentation and sets key order in a way that makes sense for humans editing the YAML directly, and we test all code samples inside YAML files.
 
+# Weblate configuration
+
+For every individual component:
+
+- Go to **Manage** > **Settings** > **Version Control**.
+  - `Push on commit:` unchecked
+  - `Age of changes to commit: 2160`
+  - `Merge style: rebase`
+- Go to **Manage** > **Add-ons**.
+  - Yaml
+    - `Indentation: 4`
+    - `No line wrapping`
+
 # Weblate workflow
 
 In order to minimize merge conflicts, we don't let Weblate automatically create commits all the time. Instead, we have a [GitHub Actions Job](https://github.com/hedyorg/hedy/blob/main/.github/workflows/update-weblate.yml) that runs every morning, early hours UTC, to do the following:
