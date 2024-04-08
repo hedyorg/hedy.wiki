@@ -45,14 +45,17 @@ To run Hedy on your own computer, you need to have the following bits of softwar
 
 ### Windows machine
 
-On a Windows machine, you have two options:
+> [!IMPORTANT]
+> If you use Git on Windows it's extremely important that when you install it you *disable the feature where git changes line endings* (also known as "auto crlf"). If you have already installed Git in the past and you don't remember what you configured, have a look at [this StackOverflow post](https://stackoverflow.com/a/21822812/2474) to confirm.
+
+On a Windows machine, you have two options to develop on Hedy:
 
 - Install all dependencies and edit natively on Windows. This allows you to use any IDE.
   - [Python](https://www.python.org/downloads/windows/) (use the distribution from the [python.org](https://python.org/) website, *not* from the Microsoft Application Store)
   - [Node.js](https://nodejs.org/en) 
   - `bash` must be available on your machine (this usually comes installed with Git for Windows. To check, press `Win+R`, run `cmd`, then run `bash`).
-  - You might need to install local build tools from [Microsoft Visual C++ 14.0 or higher](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
-- Run a Linux machine on Windows using [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install). The same caveats as the Docker solution apply: you must pay attention to line endings in your git configuration and you must use VS Code if you want debugging support.
+  - You will probably need to install local build tools from [Microsoft Visual C++ 14.0 or higher](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
+- Run a Linux machine on Windows using either Docker or [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install). The same caveats as the Docker solution apply: you must pay attention to line endings in your git configuration and you must use VS Code if you want debugging support.
   - Visual Studio Code has seamless integration with WSL. Install it and add extensions for GitHub, Python and YAML. At the left-bottom of your VSCode window, you'll find a green >< sign to connect to WSL. Select the distro you created for Hedy development in the WSL installation. Clone the hedy repository and open the project.
 For the rest you can follow the main path. 
 
@@ -64,6 +67,9 @@ Then, here's how to get started once you have downloaded or cloned the code:
 $ python3 -m venv .env
 $ source .env/bin/activate
 (.env) $ pip install -r requirements.txt
+
+# On Windows, the activate command looks like this
+C:\...> .env\scripts\activate
 ```
 
 If you want to run the website version locally, run:
