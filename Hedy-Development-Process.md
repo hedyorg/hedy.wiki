@@ -101,6 +101,34 @@ The development database contains some local users and test data which you can u
 
 # Working on Hedy
 
+## Running the server
+
+Preparing the Hedy server requires a couple of build steps. To perform these build steps, 
+you need to run the following command at least once on the command-line, in the virtual
+environment:
+
+```shell
+(.env) $ doit run backend
+```
+
+Once is enough to get started, afterwards you can run the server from your IDE by starting
+`app.py` or by running:
+
+```shell
+(.env) $ python3 app.py
+```
+
+You may need to run `doit backend` again if you change something about the grammar, or translations,
+or add new translatable strings.
+
+You can also run `doit devserver` which will perform the `backend` build steps if necessary, and
+then start the server. If you want to step through your code with the debugger, you must start `app.py`
+directly from your IDE.
+
+```shell
+(.env) $ doit run devserver
+```
+
 ## Working on the front-end: TypeScript/JavaScript code
 
 Part of the code base of Hedy is written in Python, which runs on the server.
