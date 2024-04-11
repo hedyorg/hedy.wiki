@@ -228,16 +228,14 @@ Now push newbranchname and Weblate is happy again, because it will see that all 
 - Accept but do not click merge!
 If all is in order (all tests pass), you can accept the PR. But! Do not merge it with the button since Weblate PRs require a merge commit instead of a squash merge. Mergify will do this automatically.
 
-### Fixing Weblate Merge snippet errors
+### Fixing Weblate merge conflicts
 
-Sometimes, translators make mistakes in the code snippets, often small syntax issues such as a missing quote or a misspelled variable name. Sadly at this point, Weblate does not run our tests so the translators do not get feedback. There are two options to fix this:
+Weblate creates a PR every morning, which will be merged automatically. When translators edit translations on Weblate in the period after Weblate has created a PR but before it has been merged (takes about ~1 hour), Weblate can get into a state where it has merge conflicts.
 
-- With code: You can pull the branch locally and fix the issues or even use the GitHub website. However, there are a few things to be aware of. If new changes occur in Weblate, it will force push and your commits will be gone! This is not really a problem, because you will have the commits locally and you can repush them. But if you are making complex changes, you can also consider pausing Weblate, but of course that can be annoying to translators.
+To resolve those, do the following:
 
-- Within Weblate: Search the snippet and fix it there. A bit more hassle but there will not be conflicts and also no force push issues.
-
-<img width="1176" alt="filechanges" src="https://github.com/hedyorg/hedy/assets/127490004/dcbf6371-2b1f-4911-8f11-691ca799c946">
-<img width="1157" alt="fix" src="https://github.com/hedyorg/hedy/assets/127490004/ab5e5c7f-64fa-4b35-8a38-624941baf9f2">
+- Run the [Resolve Weblate Conflicts](https://github.com/hedyorg/hedy/actions/workflows/resolve-weblate-conflict.yml) GitHub Workflow
+- Afterwards, click "Reset" on the [Weblate Repository Maintenance](https://hosted.weblate.org/projects/hedy/#repository) page.
 
 ### Investigating double keys
 
