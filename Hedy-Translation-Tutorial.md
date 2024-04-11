@@ -74,7 +74,11 @@ The Hedy team maintains the English and Dutch translations of string, and we do 
 
 ## Errors in snippets
 
-Sometimes, translators make errors in code snippets, this happens and it is not a serious problem. As you can see in the workflow above, we test all snippets automatically. If you make a mistake, the snippet will not be shown on the website. However, it is annoying because the Hedy team will have to fix your mistakes, so if you can avoid them, we would like that. 
+Sometimes, translators make errors in code snippets, which is completely natural. Unfortunately, Weblate doesn't give us a good mechanism to catch Hedy errors as translators are translating. We can only detect this quite late in the workflow: only after they've entered their translation into Weblate and a PR has been created. At that point, this error in a snippet is holding up all other translations from being merged. In order to keep the pipeline rolling, we revert the failing snippets back to the English version automatically (assuming that is correct), and we post a message to the Weblate PR indicating what we rolled back. It looks like this:
+
+![image](https://github.com/hedyorg/hedy/assets/524162/364105f4-bcf3-4a1a-9719-cef20c3fce46)
+
+When this happens, we encourage translators to copy the previous code from the message and try again, keeping the error in mind. You can try the translated code in the actual Hedy editor for the right level to double check if it works or not.
 
 A few common reasons that errors occur:
 
