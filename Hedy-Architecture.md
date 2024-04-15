@@ -159,6 +159,7 @@ There are a few aspect that we need to point out:
 2. `hx-target` means that the HTML that will be retrieved from the server will replace the element that matches that id.
 3. `hx-trigger` is the event that will trigger the AJAX call to the server, in this case is `input`.
 4. `hx-indicator` is the id of the the indicator that will show up as the HTMX call is being processed, so the user knows what is happening. This is optional.
+5. `hx-confirm` is a message that's used to prompt the user before we issue a request. This attribute should be added whenever you need a confirmation from the user regarding a specific action. Our Typescript will handle it automatically for all elements with this attribute present.
 
 After that call reaches the server, it will process the data and return HTML (notice that we are not dealing with JSON here), that will be swapped in. Now you might be asking how do we pass the value of the `option` we just selected? There's no body in that request. For this HTMX, in certain elements, automatically picks the value of elements and sends them to the server in a `form` or in the arguments of the call under the name that you put in  the `name` attribute. In this case the code that handle this in the server looks like this:
 
