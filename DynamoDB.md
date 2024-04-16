@@ -128,6 +128,14 @@ There is one difference between indexes and the base table: even if the index on
 
 Just like regular table keys, the fields in an index must be of type `string`, `number` or `binary data`. In particular: `boolean` is not a valid index key type. If you have a boolean field in your data that you would like to add an index on (for example, `public`), store `0`/`1` instead of `False`/`True`.
 
+# Filtering data with DynamoDB
+
+Data from DynamoDB gets to the user via the following pipeline:
+
+![image](https://github.com/hedyorg/hedy/assets/524162/9e7b55f5-21b3-46f9-9bad-b19c1fb03164)
+
+Note the 1MB limit on disk reading: if there is more data to read than this, you will get a pagination token that you can use in a new query to retrieve the next 1MB of data, etc. The reason for this 1MB limit is at the read stage, instead of the download stage, is because DynamoDB operations are designed to complete quickly, within a predictable time: if the server could have to read arbitrarily much data from disk before filling up a hypothetical 1MB download limit, there is no way the finish time would be predictable.
+
 # Differences with SQL databases
 
 Some things that you can do with SQL databases, are not possible with DynamoDB. The most important ones are:
@@ -135,6 +143,8 @@ Some things that you can do with SQL databases, are not possible with DynamoDB. 
 - *Change the primary key on a table*: in an SQL database, you can change the primary key fields, as long as the new field is still unique. In DynamoDB, you have to create a new table with the new key fields, and copy all data from the old table to the new table.
 - *Update multiple records in one API call*: DynamoDB only allows updating one record per API call. If you want to do a mass update across a number of records, you will have to write a `for` loop.
 - *Joins*: you can only query one table at a time. If you want to combine data from multiple tables, you have to manage the individual queries yourself and combine the data in Python.
+- *Filtering through a large data set with no effort*: DynamoDB operations are designed to complete quickly, within a predictable time. That means they will read at most 1MB from disk before returning. If you need to filter through a large data set, you should use indexes (which you should also do on an SQL server) to efficiently find the records you need from disk, otherwise you are left reading a lot of records and filtering out many of them later.
+- *Combining arbitrary filters*: an SQL server will let you `AND` and `OR` arbitrary expressions together, without giving too much thought to how those queries are executed and whether they are efficient. DynamoDB will not let you do that: you either need to accept that you are not efficient, and effectively downloading a large part of the table to filter it away in Python code, or make sure you have the right indexes set up beforehand.
 
 Worth mentioning:
 
