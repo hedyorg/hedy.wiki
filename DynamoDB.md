@@ -136,6 +136,11 @@ Data from DynamoDB gets to the user via the following pipeline:
 
 Note the 1MB limit on disk reading: if there is more data to read than this, you will get a pagination token that you can use in a new query to retrieve the next 1MB of data, etc. The reason for this 1MB limit is at the read stage, instead of the download stage, is because DynamoDB operations are designed to complete quickly, within a predictable time: if the server could have to read arbitrarily much data from disk before filling up a hypothetical 1MB download limit, there is no way the finish time would be predictable.
 
+To efficiently filter through a large table you need indexes, so that you can efficiently find the interesting records in the table. You can fill the index in two ways:
+
+- **All columns**: the entire index will be a complete copy of all the data in the base table, just with different partition and range keys. We pay for an additional copy of storing all data. Use this if the primary table isn't too large, and you know you can find interesting records with one indexed query.
+- **Keys only**: the index will contain the partition and range keys from the primary table. You would use the index to find the keys of the interesting records, and then use `batch_get` to retrieve all records from the primary table in parallel. Use this if the primary table is so large, or you want so many indexes, that storing additional copies of all data is expensive. Also use this if you want to use the data from two different indexes, before fetching the final list of records. Downloading only the key data means there is less data downloaded unnecessarily.
+
 # Differences with SQL databases
 
 Some things that you can do with SQL databases, are not possible with DynamoDB. The most important ones are:
@@ -145,6 +150,7 @@ Some things that you can do with SQL databases, are not possible with DynamoDB. 
 - *Joins*: you can only query one table at a time. If you want to combine data from multiple tables, you have to manage the individual queries yourself and combine the data in Python.
 - *Filtering through a large data set with no effort*: DynamoDB operations are designed to complete quickly, within a predictable time. That means they will read at most 1MB from disk before returning. If you need to filter through a large data set, you should use indexes (which you should also do on an SQL server) to efficiently find the records you need from disk, otherwise you are left reading a lot of records and filtering out many of them later.
 - *Combining arbitrary filters*: an SQL server will let you `AND` and `OR` arbitrary expressions together, without giving too much thought to how those queries are executed and whether they are efficient. DynamoDB will not let you do that: you either need to accept that you are not efficient, and effectively downloading a large part of the table to filter it away in Python code, or make sure you have the right indexes set up beforehand.
+- *You cannot easily add a multi-column index after the fact*: the only way to index multiple columns at a time, is to add a column with the data of both columns in it, for example `id#level`. If you discover that you need to do this after having created the table already, you will need to do what is called a "backfill", write a script to go over all rows in the table and set the correct value for this column.
 
 Worth mentioning:
 
