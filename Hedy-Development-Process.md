@@ -6,7 +6,7 @@ The easiest way to get a working development environment to work on Hedy is thro
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://github.com/codespaces/new?machine=basicLinux32gb&repo=226863521&ref=main&location=WestEurope)
 
-This will open up a VS Code instance in the browser and allow you to work on the Hedy code. This is really useful to quickly make some small and trivial changes without needing to install anything.
+This will open up a VS Code instance in the browser and allow you to work on the Hedy code. This is really useful to quickly make some small and trivial changes without needing to install anything. At first, you will need to make sure you switch from the main branch to the branch you are using. You can find how to do this in the [documentation](https://docs.github.com/en/codespaces/developing-in-a-codespace/using-source-control-in-your-codespace). You can also find here how to then commit your changes through codespaces. If you cannot find the existing branch you want to switch to, you might first need to run `python3 app.py` and/or `doit run frontend` to make the different branches appear. 
 
 Github Codespaces is only free for a certain amount of CPU-hours each month, so if you want to work on Hedy regularly, it might be better to run Hedy on your machine.
 
