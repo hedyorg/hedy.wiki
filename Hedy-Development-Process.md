@@ -55,7 +55,7 @@ On a Windows machine, you have two options to develop on Hedy:
   - [Node.js](https://nodejs.org/en) 
   - `bash` must be available on your machine (this usually comes installed with Git for Windows. To check, press `Win+R`, run `cmd`, then run `bash`).
   - You will probably need to install local build tools from [Microsoft Visual C++ 14.0 or higher](https://visualstudio.microsoft.com/visual-cpp-build-tools/).
-- Run a Linux machine on Windows using either Docker or [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install). The same caveats as the Docker solution apply: you must pay attention to line endings in your git configuration and you must use VS Code if you want debugging support.
+- Run a Linux machine on Windows using either Docker or [WSL2](https://learn.microsoft.com/en-us/windows/wsl/install). The same caveats as the Docker solution apply: you must pay attention to line endings in your git configuration and you must use VS Code if you want debugging support. Using the WSL, it is better to clone the repository within the Ubuntu folders to prevent funky things happening. And also use npm and node in Ubuntu and not one pointing to Windows!
   - Visual Studio Code has seamless integration with WSL. Install it and add extensions for GitHub, Python and YAML. At the left-bottom of your VSCode window, you'll find a green >< sign to connect to WSL. Select the distro you created for Hedy development in the WSL installation. Clone the hedy repository and open the project.
 For the rest you can follow the main path. 
 
