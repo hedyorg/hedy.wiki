@@ -227,6 +227,9 @@ The `-n auto` is optional but uses all CPUs on your computer and speeds up testi
 
 This runs tests for the Hedy language and some backend components. See below for information on how to run the front-end tests, that test parts of the website.
 
+> [!IMPORTANT]
+> To reduce the execution time of unit tests, Hedy uses a caching mechanism both locally and on GitHub. Currently, Hedy has over 30000 unit tests with the following suites being particularly slow: test_level, test_translation_level and test_snippets. To improve the speed, every unit test generates a unique hash and, upon success, stores its hash for future executions. The hash of each test is a combination of the test local variables and the source code of the following files: grammars/\*, hedy.py and hedy_\*.py. If there have been no changes to the test itself or the source code of Hedy, and there is an existing cache record, the test will succeed without being executed. However, if there has been a change in the test or the source code of Hedy, or there isn't an existing cache record, the test will be executed.
+
 ## Running the front-end tests
 
 We use [Cypress](https://docs.cypress.io/guides/overview/why-cypress) as our front end testing tool. You must have [Node.js](https://nodejs.org/) installed. To run the tests:
