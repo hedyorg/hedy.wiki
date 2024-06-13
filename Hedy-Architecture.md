@@ -263,6 +263,30 @@ The only way to control how much data is returned by a query is by judicious cho
 
 Try to expend as few queries as possible during every page load, and if you need information about multiple rows, try to find some way to store it precalculated in the database.
 
+### Type checking in the database
+
+The type checking on our database is meant to type check all data inserted into the database in the emulation layer, locally on the developers machines. The utility of this is that we can prevent data errors from creeping into production, and also serves as documentation about the fields that go into our tables.
+
+This is an example on how to use the type checking: 
+
+```python
+SURVEYS = dynamo.Table(storage, "surveys", "id",
+                       types=only_in_dev({
+                           'id': str,
+                           'responses':  Optional(DictOf({
+                               str: RecordOf({
+                                   'answer': str,
+                                   'question': str
+                               })
+                           }))
+                       }),
+                    )
+```
+
+So, in the left-hand side of the dictionary we can use the name of the fields, or, in the case that the fields have inner structure, but not a specific name we can use the `DictOf` to match any string as the field's name. In the right-hand side we might have any type accepted by JSON: numbers, strings, booleans, lists, dictionaries, and sets (which are a Dynamo specific type). There are two types of dictionaries: `RecordOf` will require the field's name to match exactly the ones we are inserting in the table, and `DictOf` which will match any string as a field name. 
+
+In the cases where a field can have two different types we can use `EitherOf` and more particularly if one of those types is None we can use `Optional`
+
 ### Tables in the database (more to come, but these are the main ones!)
 
 We store the following tables (: fields/columns). 
