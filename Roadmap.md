@@ -25,11 +25,15 @@ We have a total overload of features that are often in tension or even in contra
 
 Features I'd love to remove are:
 * Parsons Problems
-* Developer Mode
+* Developer Mode (incl. 
 * Spiekbriefje
 
 On the maybe list
 * Quiz (We should check how often it is used first)
+
+## A richer language
+
+Once we have the above in order (and not earlier!) we should start to think about how to make the language more exciting with the if presses, games/apps, music and ultimately a better turtle with sprites and animations.
 
 # Other open projects
 
