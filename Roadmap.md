@@ -1,6 +1,10 @@
-This page describes the road map Felienne envisions for the next months.
+This page describes the road map I envisions for the next months.
 
 # Vision
+
+Version: December 2024
+
+Author: Felienne
 
 ## Hedy is for teaching
 We find that it needs regular repeating that Hedy is a platform for teachers to teach programming with. This is really different from a system in which individual kids learn programming alone or with the help of a parent or one coach in a club. 
@@ -17,8 +21,15 @@ Currently, there is a lot to be desired in the teachers UX, fixing those should 
 
 ## Feature creep
 
-We have a total overload of features that are often in tension or even in contrast with each other. A lot of features were added haphazardly and/or by students and should be removed or disabled, see [To be deleted](https://github.com/orgs/hedyorg/projects/1/views/18)
+We have a total overload of features that are often in tension or even in contrast with each other. A lot of features were added haphazardly and/or by students and should be removed or disabled, see [To be deleted](https://github.com/orgs/hedyorg/projects/1/views/18).
 
+Features I'd love to remove are:
+* Parsons Problems
+* Developer Mode
+* Spiekbriefje
+
+On the maybe list
+* Quiz (We should check how often it is used first)
 
 # Other open projects
 
