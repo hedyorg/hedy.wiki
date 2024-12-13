@@ -71,6 +71,44 @@ Because we have a sort key, we now have the option to query this data in multipl
 - Given just a user and a level, we can query for all of their test scores on that level over all time: this query will return all rows for a given `id#level` value, in ascending or descending order of `week`.
 - We can also do partial queries over the week data of each user. For example, we can add conditions like `starts_with(week, '2022-')` to get all rows in a particular year, or `week <= '2022-40', reverse=True` to get all quiz statistics just before a particular week, most recent ones first.
 
+### Heterogeneous tables: the `adventures` table
+
+All rows in a single table don't necessarily have to represent the same object!
+
+Stop, and read the previous sentence again. Then read it again. This is very different from what you might be used to from an SQL table.
+
+A single DynamoDB table may contain multiple SQL tables that would be related by a one-to-many relation. For example, let's say we have two entities, `adventure` and `tag`, and a single adventure can have multiple tags:
+
+<img width="463" alt="image" src="https://github.com/user-attachments/assets/85665ea4-87f7-4b7e-b08f-1170f86a39de" />
+
+In an SQL environment, we would have these 2 entities as multiple tables, and we would `JOIN` between them to query their combination.
+
+I just said that multiple objects with a one-to-many relation between them can live in the same table. Let's see what that would look like:
+
+| id (PK)       | entity (SK) | author     | content  | tag (index) |
+|---------------|-------------|------------|----------|---------|
+| 4e2c3256      | ADVENTURE   | felienne   | Hello... |         |
+| 4e2c3256      | TAG#welcome |            |          | welcome | 
+| 4e2c3256      | TAG#fun     |            |          | fun     | 
+| 120cbdbf      | ADVENTURE   | jesus      | You are... |         |
+| 120cbdbf      |             |            |          | fun        |
+| fdeb2c12      | ADVENTURE   | CoolUncle  | Now it's... |         |
+
+We have a `keys_only` index on the `tag` column, so the index will look like this:
+
+| tag (PK)  | id      |
+|-----------|---------|
+| welcome   | 4e2c3256 |
+| fun       | 4e2c3256 |
+| fun       | 120cbdbf |
+
+Now what operations does this table support:
+
+- Given an `id`, we can read the adventure data and all tags in one `Query` operation. We just have to take care to sort out the different types of rows, which we can do by the `entity` field.
+- Because we have a GSI on the `tag` field, we can also query the index for a single tag and find all programs with that tag.
+
+In this table design, I made the choice of putting the tag in a separate `tag` field and indexing that. We could also have indexed the `entity` field, but that would have also added all the rows with an `ADVENTURE` value to the index, which we never really need. It doesn't hurt, but is also not necessary, so I opted not to do that.
+
 ## Designing tables
 
 When you are designing a new table, the key schema is the most important decision you have to make. You can't change the keys after you have created the table, so take a moment to think about this.
