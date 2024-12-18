@@ -62,4 +62,5 @@ Run the following commands:
 (weblate-hedy-adventures)$ git reset --hard weblate-github/weblate-hedy-adventures
 (weblate-hedy-adventures)$ git fetch origin
 (weblate-hedy-adventures)$ git merge -Xours --no-edit origin/main
+(weblate-hedy-adventures)$ git push weblate-github
 ```
