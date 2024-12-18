@@ -42,3 +42,24 @@ In order to minimize merge conflicts, we don't let Weblate automatically create 
 This controlled pull workflow automatic approval workflow keeps the window in which conflicts could arise very small: we would get conflicts only if some PR gets merged that touches the translation files in the ~1 hour between the pull and the merge every morning around 06:00-07:00 UTC.
 
 The workflow can also be run on-demand if necessary.
+
+# How to deal with conflicts
+
+## If Weblate sends us an email that it can't pull because of merge conflicts
+
+Run [this action](https://github.com/hedyorg/hedy/actions/workflows/resolve-weblate-conflict.yml)
+
+## If a "Translations update from Hosted Weblate" PR has a conflict
+
+Merge conflicts in `appbundle.js` or `appbundle.js.map` are likely.
+
+Run the following commands:
+
+```
+(main)$ git remote add weblate-github git@github.com:weblate/hedy.git
+(main)$ git fetch weblate-github
+(main)$ git checkout weblate-hedy-adventures
+(weblate-hedy-adventures)$ git reset --hard weblate-github/weblate-hedy-adventures
+(weblate-hedy-adventures)$ git fetch origin
+(weblate-hedy-adventures)$ git merge -Xours --no-edit origin/main
+```
