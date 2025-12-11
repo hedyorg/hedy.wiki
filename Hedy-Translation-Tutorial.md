@@ -100,7 +100,8 @@ What we often see is that a translator translates the first variable into their 
 This too will break, since the variable animals can't be found. Again, don't worry, a test will pick this up, bit it will take us effort to fix it, so it would be nicer if you try to avoid this.
 
 ## Weblate warnings
-If the translated text contains keywords (between curly brackets) and variable names. You don't want to translate the keywords, but you do want to translate the variable names such that they match the variable names in the code snippets. Weblate will send out a warning that it misses the english variable names. You can ignore this warning and save the translation.  
+
+When the translated text contains keywords (between curly brackets) and variable names, you don't want to translate the keywords. But you do want to translate the variable names such that they match the variable names in the code snippets. Weblate will send out a warning that it misses the english variable names. You can ignore this warning and save the translation.  
 <img width="733" height="146" alt="variable names are translated to dutch" src="https://github.com/user-attachments/assets/7c372d49-188f-4369-9d47-5ee22a4859c6" />
 <img width="322" height="262" alt="Weblate Warning that the english variable names are not the same as the dutch variable names" src="https://github.com/user-attachments/assets/9f964361-00f9-464e-b499-af01e6ea2b5d" />
 
