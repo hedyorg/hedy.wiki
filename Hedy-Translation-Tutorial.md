@@ -18,11 +18,13 @@ There are different parts of Hedy that have been translated.
 **Most notably, the website and UI elements (shown in Dutch)**
 <img width="500" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/2f7f98a8-ddac-4cd7-8fa8-53c764034c44">
 
-**Explanation for kids to try in the different tabs (we call these: Adventures) (shown in Turkish):**
-<img width="1255" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/29012f13-da00-4dda-ab7b-38d0a607b7bc">
+**Explanation for kids to try in the different assignments (we call these: Adventures) (shown in Turkish):**
+<img width="1255" alt="assignment text" src="https://github.com/user-attachments/assets/93af04e3-ec67-455f-8017-2d20ae2323af" />
+
 
 **Finally, code snippets are translated, and can use tranlated keyword, here shown in Chinese:**
-<img width="1230" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/75f2f3d1-f3c3-4e17-ba1f-e84767d2dcb5">
+<img width="1255" alt="code snippets" src="https://github.com/user-attachments/assets/2599860e-6a3a-4e98-b994-87279f0a691d" />
+
 
 These different parts of Hedy are stored in different Weblate components. The [Weblate documentation](https://hosted.weblate.org/projects/hedy/#information) explains these components in detail, but you do not have to read all of that now.
 
@@ -96,6 +98,11 @@ What we often see is that a translator translates the first variable into their 
 <img width="282" alt="image" src="https://github.com/hedyorg/hedy/assets/1003685/af7f1f58-6eb6-474a-8f44-0d5d2206e64e">
 
 This too will break, since the variable animals can't be found. Again, don't worry, a test will pick this up, bit it will take us effort to fix it, so it would be nicer if you try to avoid this.
+
+## Weblate warnings
+If the translated text contains keywords (between curly brackets) and variable names. You don't want to translate the keywords, but you do want to translate the variable names such that they match the variable names in the code snippets. Weblate will send out a warning that it misses the english variable names. You can ignore this warning and save the translation.  
+<img width="733" height="146" alt="variable names are translated to dutch" src="https://github.com/user-attachments/assets/7c372d49-188f-4369-9d47-5ee22a4859c6" />
+<img width="322" height="262" alt="Weblate Warning that the english variable names are not the same as the dutch variable names" src="https://github.com/user-attachments/assets/9f964361-00f9-464e-b499-af01e6ea2b5d" />
 
 
 # How to help translate Hedy - no GitHub experience needed
