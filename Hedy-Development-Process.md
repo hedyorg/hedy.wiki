@@ -23,8 +23,13 @@ docker build -t hedy .
 
 and then you can run the docker container with:
 
+Bash:
 ```bash
 docker run -it --rm -p 8080:8080 --mount type=bind,source="$(pwd)",target=/app --name hedy hedy
+```
+Powershell:
+```bash
+docker run -it --rm -p 8080:8000 --mount "type=bind,source=${PWD},target=/app" --name hedy hedy
 ```
 
 After that, you can access bash inside the container with:
