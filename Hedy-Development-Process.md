@@ -25,7 +25,7 @@ and then you can run the docker container with:
 
 Bash:
 ```bash
-docker run -it --rm -p 8080:8080 --mount type=bind,source="$(pwd)",target=/app --name hedy hedy
+docker run -it --rm -p 8080:8000 --mount type=bind,source="$(pwd)",target=/app --name hedy hedy
 ```
 Powershell:
 ```bash
