@@ -43,23 +43,20 @@ A great first step is to watch an overview of Hedy and its history as [presented
 
 Now that you have a sense of what Hedy is, the next step is to decide what you are excited about to work on! 
 
-If you are looking for something small, explore these two categories of issues:
-* [Good first issues](https://github.com/hedyorg/hedy/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22) are issues that we think are doable for people new to the project.
-* [Approved](https://github.com/hedyorg/hedy/issues?q=is%3Aopen+is%3Aissue+label%3Aapproved) are issues we have decided we want to move forward.
+If you are looking for something small, explore the issues for the Hedy Hackathon:
+* https://github.com/orgs/hedyorg/projects/6
 
-Do you want to pick up something bigger? Take a look at the [road map](https://github.com/hedyorg/hedy/wiki/Roadmap)!
+Do you want to pick up something bigger? Please reach out to us on Discord!
 
 ## Getting started on your first contribution
 
-Before you submit a pull request, understand that anything you submit will cost energy from the contributors. So you might think you are helpful with a tiny change fixing a tiny typo, or with cleanup of the whole code base, but someone will have to read it, evaluate it and merge it. So we ask you to first make changes that are actually needed, approved and good first issue. For any issue in these two categories, we'd be happy to get pull requests, and we are happy to help to get you started on working! 
+Before you submit a pull request, understand that anything you submit will cost energy from the contributors. So you might think you are helpful with a tiny change fixing a tiny typo, or with cleanup of the whole code base, but someone will have to read it, evaluate it and merge it. So we ask you to first make changes that are actually needed.
 
-If you want to work on an open issue without these labels, reach out to us on [Discord](https://discord.gg/8yY7dEme9r) first, to prevent disappointment if we close unwanted pull requests.
+If you want to work on an open issue, reach out to us on [Discord](https://discord.gg/8yY7dEme9r) first, to prevent disappointment if we close unwanted pull requests.
 
 ## How do I communicate with the team?
 
-We also have contributors meetings, dates and link are in Discord (https://discord.com/events/978580085491785769/1367857508588458137), where we discuss larger issues and plans. Because the Hedy way means communicating with each other in a nice way, we prefer meetings where there is more bandwidth to communicate, including gestures and facial expressions. In between meetings, we sync on Discord. We hope to see you in meetings, and look forward to your contributions!
-
-The core team uses the [Project Board](https://github.com/orgs/hedyorg/projects/1/views/5) to keep track of what we are currently working on, and [Discussions](https://github.com/hedyorg/hedy/discussions) to organize things that we are considering. Feel free to browse these to get a sense for what is going on. 
+We also have Hedy meetings, dates and link are in Discord (https://discord.com/events/978580085491785769/1367857508588458137), where we discuss larger issues and plans. Because the Hedy way means communicating with each other in a nice way, we prefer meetings where there is more bandwidth to communicate, including gestures and facial expressions. In between meetings, we sync on Discord. We hope to see you in meetings, and look forward to your contributions!
 
 ## How do decisions get made?
 
