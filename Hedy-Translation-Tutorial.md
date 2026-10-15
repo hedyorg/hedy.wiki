@@ -109,7 +109,7 @@ When the translated text contains keywords (between curly brackets) and variable
 
 The easiest way to translate adventures in Hedy is by logging in to Hedy with a teacher account. Set your profile to your language (not English) and go to the adventure you want to translate. There you can click the link that states 'Improve this translation on Weblate'. Clicking this link will send you to the corresponding Weblate page, where you can submit the translation. As stated above, the translation won't show up on the website yet, as the Hedy team checks the translation before posting them online, but we'll try to post them as soon as possible. 
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/zTy2o_27YDo?si=QUssz4Xbfyf5I7Eo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+<src="https://www.youtube.com/embed/zTy2o_27YDo?si=QUssz4Xbfyf5I7Eo">
 
 
 # How to help translate Hedy - no GitHub experience needed
