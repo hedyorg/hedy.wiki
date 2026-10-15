@@ -105,10 +105,16 @@ When the translated text contains keywords (between curly brackets) and variable
 <img width="733" height="146" alt="variable names are translated to dutch" src="https://github.com/user-attachments/assets/7c372d49-188f-4369-9d47-5ee22a4859c6" />
 <img width="322" height="262" alt="Weblate Warning that the english variable names are not the same as the dutch variable names" src="https://github.com/user-attachments/assets/9f964361-00f9-464e-b499-af01e6ea2b5d" />
 
+# How to help translate Hedy adventures from the Hedy website - no GitHub experience needed
+
+The easiest way to translate adventures in Hedy is by logging in to Hedy with a teacher account. Set your profile to your language (not English) and go to the adventure you want to translate. There you can click the link that states 'Improve this translation on Weblate'. Clicking this link will send you to the corresponding Weblate page, where you can submit the translation. As stated above, the translation won't show up on the website yet, as the Hedy team checks the translation before posting them online, but we'll try to post them as soon as possible. 
+
+<iframe width="560" height="315" src="https://www.youtube.com/embed/zTy2o_27YDo?si=QUssz4Xbfyf5I7Eo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
 
 # How to help translate Hedy - no GitHub experience needed
 
-The easiest way to translate Hedy is by using the translation website of Weblate. You can find it [here.](https://hosted.weblate.org/projects/hedy/)
+Another way to translate Hedy content is by using the translation website of Weblate only. You can find it [here.](https://hosted.weblate.org/projects/hedy/)
 
 <img width="1415" alt="gotohedy1" src="https://github.com/hedyorg/hedy/assets/127490004/775edd46-9448-4d0a-b085-035a7f673b7d">
 <img width="1426" alt="gotohedy2" src="https://github.com/hedyorg/hedy/assets/127490004/bd36e965-5ae2-4fcb-b135-f34ba35a001a">
